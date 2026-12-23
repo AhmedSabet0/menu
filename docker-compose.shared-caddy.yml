@@ -1,0 +1,50 @@
+# Use this when another Caddy container already owns ports 80/443 on the server.
+# The app joins that Caddy's Docker network; add a site block to that Caddyfile:
+#     qr.example.com {
+#         reverse_proxy qr-app:8000
+#     }
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: qr
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      POSTGRES_DB: qr
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qr -d qr"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://qr:${DB_PASSWORD}@db:5432/qr
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      - uploads:/data/uploads
+    expose:
+      - "8000"
+    networks:
+      internal:
+      proxy:
+        aliases: [qr-app]
+
+networks:
+  internal:
+  proxy:
+    external: true
+    name: ${CADDY_NETWORK:-autoapply-server_default}
+
+volumes:
+  pgdata:
+  uploads:

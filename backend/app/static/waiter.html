@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Waiter</title>
+  <link rel="manifest" href="/static/manifest.webmanifest"><meta name="theme-color" content="#1a2150"><link rel="icon" href="/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/static/css/fonts.css"><link rel="stylesheet" href="/static/css/app.css">
+  <style>
+    .floor { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .tbl { border: 0; border-radius: var(--r); background: var(--paper); padding: 13px 14px; min-height: 118px; text-align: start; display: flex; flex-direction: column; gap: 3px; }
+    .tbl .no { font-size: 27px; font-weight: 800; line-height: 1.15; } .tbl .st { margin-top: auto; font-weight: 600; font-size: 14px; } .tbl .meta { font-size: 13px; opacity: .85; }
+    .tbl.free { background: none; border: 1.5px dashed #a9b3cf; } .tbl.free .st { font-weight: 400; color: var(--muted); }
+    .tbl.busy { background: var(--yellow); color: var(--yellow-ink); } .tbl.ready { background: var(--green); color: var(--green-ink); } .tbl.call { background: var(--pink); color: var(--pink-ink); }
+    @media (prefers-reduced-motion: no-preference) { .tbl.call { animation: ring 1.6s ease-in-out infinite; } @keyframes ring { 50% { box-shadow: 0 0 0 5px rgba(255,150,178,.65); } } }
+    .it { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .guests { display: inline-flex; align-items: center; gap: 4px; } .guests button { width: 42px; height: 42px; border: 1.5px solid var(--line); border-radius: var(--r); background: #fff; font-size: 20px; } .guests b { min-width: 42px; text-align: center; font-size: 20px; }
+  </style>
+</head>
+<body data-title="Waiter">
+  <main class="container"><div class="head" style="margin-bottom:14px"><h1 data-t="Tables"></h1><button class="btn plain sm" id="sound"></button></div><div class="floor" id="floor"></div></main>
+  <script src="/static/js/common.js"></script><script src="/static/js/staff.js"></script>
+  <script>
+  const user = Auth.require(["waiter", "cashier", "owner", "manager"]);
+  let floor = [], open = null, sound = false;
+  const active = x => (x.session?.orders || []).flatMap(o => o.items).filter(i => i.status !== "cancelled");
+  function stateOf(x) {
+    if (x.call_reason === "waiter") return ["call", t("Calling you")];
+    if (x.call_reason === "bill" || x.session?.bill_requested) return ["call", t("Wants the bill")];
+    const items = active(x), ready = items.filter(i => i.status === "ready").length, cooking = items.filter(i => ["pending", "preparing"].includes(i.status)).length;
+    if (ready) return ["ready", t("{n} ready to serve", { n: ready })];
+    if (cooking) return ["busy", t("{n} being prepared", { n: cooking })];
+    return x.session ? ["", t("Eating")] : ["free", t("Free")];
+  }
+  async function load() {
+    try { floor = await api("/api/floor"); } catch (e) { return toast(e.message, "bad"); }
+    document.getElementById("floor").innerHTML = floor.map(x => { const [c, label] = stateOf(x); return `<button class="tbl ${c}" data-id="${x.id}"><span class="no">${esc(x.number)}</span>
+      <span class="meta">${x.session ? `${x.session.guests ? t("{n} guests", { n: x.session.guests }) + SEP : ""}${fmt.ago(x.session.opened_at)}` : ""}</span><span class="st">${label}</span></button>`; }).join("") || `<div class="empty">${t("No tables yet. The owner adds them.")}</div>`;
+    document.querySelectorAll(".tbl").forEach(b => b.onclick = () => show(+b.dataset.id));
+    if (open) paint();
+  }
+  function show(id) {
+    open = { id };
+    const close = dialog(t("Table {n}", { n: floor.find(x => x.id === id).number }), `<div id="body"></div>`, m => { open.el = m.querySelector("#body"); paint(); });
+    const bg = [...document.querySelectorAll(".modal-bg")].pop();
+    new MutationObserver((_, o) => { if (!bg.isConnected) { o.disconnect(); open = null; } }).observe(document.body, { childList: true });
+    open.close = close;
+  }
+  function paint() {
+    const x = floor.find(i => i.id === open.id), s = x.session, items = active(x), ready = items.filter(i => i.status === "ready");
+    if (!open.el) return;
+    open.el.innerHTML = `
+      ${x.call_reason ? `<div class="note pink row between" style="margin-bottom:14px"><b>${x.call_reason === "bill" ? t("Wants the bill") : t("Calling you")}${SEP}${fmt.ago(x.call_at)}</b><button class="btn sm" id="ans">${t("On it")}</button></div>` : ""}
+      <a class="btn block" href="/m/${x.token}?staff=1">${s ? t("Add to the order") : t("Take an order")}</a>
+      ${s ? `<div class="row between" style="margin:18px 0 6px"><b>${t("Guests")}</b><div class="guests"><button data-g="-1" aria-label="−">−</button><b>${s.guests || "–"}</b><button data-g="1" aria-label="+">+</button></div></div>
+        ${items.map(i => `<div class="it"><div class="grow"><b>${i.qty} × ${esc(nameOf(i))}</b>${i.options?.length ? `<div class="small muted">${esc(optsOf(i))}</div>` : ""}</div>${i.status === "ready" ? `<button class="btn sm" data-serve="${i.id}">${t("Served")}</button>` : `<span class="chip ${i.status}">${t(i.status)}</span>`}</div>`).join("")}
+        ${ready.length > 1 ? `<button class="btn plain" id="all" style="margin-top:12px">${t("Everything ready was served")}</button>` : ""}
+        <div class="row between" style="margin-top:16px;font-size:18px"><b>${t("Total")}</b><b>${cash(s.totals.total)}</b></div>` : ""}`;
+    const q = c => open.el.querySelector(c);
+    if (q("#ans")) q("#ans").onclick = e => busy(e.target, async () => { await api(`/api/floor/${x.id}/answer`, { method: "POST" }); load(); });
+    if (q("#all")) q("#all").onclick = e => busy(e.target, async () => { for (const i of ready) await serve(i.id); load(); });
+    open.el.querySelectorAll("[data-serve]").forEach(b => b.onclick = () => busy(b, async () => { await serve(b.dataset.serve); load(); }));
+    open.el.querySelectorAll("[data-g]").forEach(b => b.onclick = () => busy(b, async () => { await api(`/api/sessions/${s.id}/guests`, { method: "PATCH", body: { guests: Math.max(1, (s.guests || 0) + +b.dataset.g) } }); load(); }));
+  }
+  const serve = id => api(`/api/order-items/${id}`, { method: "PATCH", body: { status: "served" } });
+  if (user) startStaff(async () => {
+    staffTopbar("Waiter", user.role === "waiter" ? [] : [...(user.role === "cashier" ? [] : [["/admin", "Admin"]]), ["/cashier", "Cashier"]]);
+    const sb = document.getElementById("sound"); sb.textContent = t("Turn on sound"); sb.onclick = () => { sound = true; beep(); sb.hidden = true; };
+    await load();
+    liveFeed((event, d) => {
+      if (event === "table.call") { if (sound) beep(); toast(d.reason === "bill" ? t("Table {n} wants the bill", { n: d.table_number }) : t("Table {n} is calling", { n: d.table_number }), "warn"); }
+      if (event === "item.updated" && d.item.status === "ready") { if (sound) beep(); toast(t("Table {n}: {x} is ready", { n: d.table_number, x: nameOf(d.item) }), "ok"); }
+      if (event !== "menu.updated") load();
+    }, setLive);
+    setInterval(load, 45000);
+  });
+  </script>
+</body>
+</html>

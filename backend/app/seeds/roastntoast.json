@@ -1,0 +1,1240 @@
+{
+  "tenant": {
+    "name": "Roast N' Toast",
+    "slug": "roastntoast",
+    "currency": "EGP",
+    "timezone": "Africa/Cairo",
+    "vat_rate": 0,
+    "service_rate": 0,
+    "vat_on_service": false,
+    "branding": {
+      "primary": "#a8466f",
+      "on_primary": "#ffffff",
+      "accent": "#b8688d",
+      "bg": "#efe6ea",
+      "card": "#fbf7f9",
+      "ink": "#141214",
+      "muted": "#7a6f75",
+      "line": "#e2d3da",
+      "field": "#ffffff",
+      "soft": "#f1e4ea",
+      "selected": "#f6e7ee",
+      "chip": "rgba(251,247,249,.85)",
+      "heading_color": "#141214",
+      "card_title": "#141214",
+      "qr_color": "#141214",
+      "heading_font": "Playfair Display",
+      "logo_wide_url": "/static/brand/roastntoast/logo-wide.png",
+      "logo_url": "/static/brand/roastntoast/arabic.png",
+      "logo_height": "120px",
+      "hide_name": true,
+      "card_logo_height": "24mm",
+      "tagline": "Your favorites, all here"
+    }
+  },
+  "users": [
+    {
+      "email": "owner@roastntoast.local",
+      "full_name": "Owner",
+      "role": "owner"
+    },
+    {
+      "email": "cashier@roastntoast.local",
+      "full_name": "Cashier",
+      "role": "cashier"
+    },
+    {
+      "email": "kitchen@roastntoast.local",
+      "full_name": "Kitchen",
+      "role": "kitchen"
+    },
+    {
+      "email": "bar@roastntoast.local",
+      "full_name": "Barista",
+      "role": "bar"
+    },
+    {
+      "email": "waiter@roastntoast.local",
+      "full_name": "Waiter",
+      "role": "waiter"
+    }
+  ],
+  "tables": [
+    {
+      "number": "1"
+    },
+    {
+      "number": "2"
+    },
+    {
+      "number": "3"
+    },
+    {
+      "number": "4"
+    },
+    {
+      "number": "5"
+    },
+    {
+      "number": "6"
+    },
+    {
+      "number": "7"
+    },
+    {
+      "number": "8"
+    },
+    {
+      "number": "9"
+    },
+    {
+      "number": "10"
+    }
+  ],
+  "size_group": {
+    "name": "Size",
+    "name_ar": "الحجم"
+  },
+  "size_labels": {
+    "S": {
+      "name": "Single",
+      "name_ar": "سنجل"
+    },
+    "D": {
+      "name": "Double",
+      "name_ar": "دبل"
+    }
+  },
+  "option_sets": {
+    "milk": {
+      "name": "Alternative Milk",
+      "name_ar": "لبن بديل",
+      "required": false,
+      "multi": false,
+      "choices": [
+        {
+          "name": "Almond Milk",
+          "name_ar": "لبن لوز",
+          "price": 35
+        },
+        {
+          "name": "Coconut Milk",
+          "name_ar": "لبن جوز هند",
+          "price": 35
+        }
+      ]
+    },
+    "syrup": {
+      "name": "Extra Syrup",
+      "name_ar": "سيرب إضافي",
+      "required": false,
+      "multi": true,
+      "choices": [
+        {
+          "name": "Vanilla Syrup",
+          "name_ar": "فانيليا",
+          "price": 30
+        },
+        {
+          "name": "Caramel Syrup",
+          "name_ar": "كراميل",
+          "price": 30
+        },
+        {
+          "name": "Hazelnut Syrup",
+          "name_ar": "بندق",
+          "price": 30
+        },
+        {
+          "name": "Coconut Syrup",
+          "name_ar": "جوز هند",
+          "price": 30
+        },
+        {
+          "name": "Sugar-free Syrup",
+          "name_ar": "سيرب بدون سكر",
+          "price": 30
+        }
+      ]
+    },
+    "sauce": {
+      "name": "Extra Sauce",
+      "name_ar": "صوص إضافي",
+      "required": false,
+      "multi": true,
+      "choices": [
+        {
+          "name": "Caramel Sauce",
+          "name_ar": "صوص كراميل",
+          "price": 30
+        },
+        {
+          "name": "Chocolate Sauce",
+          "name_ar": "صوص شوكولاتة",
+          "price": 30
+        },
+        {
+          "name": "White Chocolate Sauce",
+          "name_ar": "صوص وايت شوكليت",
+          "price": 30
+        },
+        {
+          "name": "Salted Caramel Sauce",
+          "name_ar": "صوص سولتد كراميل",
+          "price": 30
+        },
+        {
+          "name": "Extra Pistachio Sauce",
+          "name_ar": "صوص فستق إضافي",
+          "price": 45
+        }
+      ]
+    },
+    "premium": {
+      "name": "Premium Flavor",
+      "name_ar": "نكهة بريميوم",
+      "required": false,
+      "multi": true,
+      "choices": [
+        {
+          "name": "Mandarin",
+          "name_ar": "يوسفي",
+          "price": 35
+        },
+        {
+          "name": "Mango",
+          "name_ar": "مانجو",
+          "price": 35
+        },
+        {
+          "name": "Lavender",
+          "name_ar": "لافندر",
+          "price": 35
+        },
+        {
+          "name": "Toffee",
+          "name_ar": "توفي",
+          "price": 35
+        },
+        {
+          "name": "Irish",
+          "name_ar": "آيريش",
+          "price": 35
+        }
+      ]
+    },
+    "fruit_syrup": {
+      "name": "Extra Syrup",
+      "name_ar": "سيرب إضافي",
+      "required": false,
+      "multi": true,
+      "choices": [
+        {
+          "name": "Passion Syrup",
+          "name_ar": "باشون",
+          "price": 30
+        },
+        {
+          "name": "Peach Syrup",
+          "name_ar": "خوخ",
+          "price": 30
+        },
+        {
+          "name": "Kiwi Syrup",
+          "name_ar": "كيوي",
+          "price": 30
+        },
+        {
+          "name": "Blue Curacao Syrup",
+          "name_ar": "بلو كوراساو",
+          "price": 30
+        },
+        {
+          "name": "Watermelon Syrup",
+          "name_ar": "بطيخ",
+          "price": 30
+        }
+      ]
+    },
+    "sugar": {
+      "name": "Sugar",
+      "name_ar": "السكر",
+      "required": true,
+      "multi": false,
+      "choices": [
+        {
+          "name": "No Sugar",
+          "name_ar": "سادة",
+          "price": 0
+        },
+        {
+          "name": "Medium Sugar",
+          "name_ar": "مظبوط",
+          "price": 0
+        },
+        {
+          "name": "Extra Sugar",
+          "name_ar": "زيادة",
+          "price": 0
+        }
+      ]
+    }
+  },
+  "categories": [
+    {
+      "name": "Espresso",
+      "name_ar": "الإسبريسو",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Espresso",
+          "name_ar": "اسبريسو",
+          "price": 75,
+          "sets": [
+            "syrup"
+          ]
+        },
+        {
+          "name": "Espresso Macchiato",
+          "name_ar": "اسبريسو ميكاتو",
+          "price": 85,
+          "sets": [
+            "milk",
+            "syrup"
+          ]
+        },
+        {
+          "name": "Affogato",
+          "name_ar": "أفوجاتو",
+          "price": 95
+        },
+        {
+          "name": "Cortado",
+          "name_ar": "كورتادو",
+          "price": 99,
+          "sets": [
+            "milk",
+            "syrup"
+          ]
+        },
+        {
+          "name": "Hot Americano",
+          "name_ar": "أمريكانو ساخن",
+          "price": 100,
+          "sets": [
+            "syrup"
+          ]
+        },
+        {
+          "name": "Flat White",
+          "name_ar": "فلات وايت",
+          "price": 105,
+          "sets": [
+            "milk",
+            "syrup"
+          ]
+        },
+        {
+          "name": "Latte",
+          "name_ar": "لاتيه",
+          "price": 120,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce",
+            "premium"
+          ]
+        },
+        {
+          "name": "Cappuccino",
+          "name_ar": "كابتشينو",
+          "price": 120,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        },
+        {
+          "name": "V60",
+          "name_ar": "V60",
+          "price": 160
+        }
+      ]
+    },
+    {
+      "name": "Hot Drinks",
+      "name_ar": "المشروبات الساخنة",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Apple Cider",
+          "name_ar": "أبل سيدر",
+          "price": 90
+        },
+        {
+          "name": "Hot White Chocolate",
+          "name_ar": "وايت شوكليت ساخنة",
+          "price": 110,
+          "sets": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Hot Chocolate",
+          "name_ar": "شوكولاتة ساخنة",
+          "price": 110,
+          "sets": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Caramel Macchiato",
+          "name_ar": "كراميل ميكاتو",
+          "price": 130,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Spanish Latte",
+          "name_ar": "سبانش لاتيه",
+          "price": 135,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ],
+          "tags": [
+            "best"
+          ]
+        },
+        {
+          "name": "White Mocha",
+          "name_ar": "وايت موكا",
+          "price": 135,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Dark Mocha",
+          "name_ar": "دارك موكا",
+          "price": 135,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Vanilla Irish Latte",
+          "name_ar": "فانيليا آيريش لاتيه",
+          "price": 135,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Salted Caramel Latte",
+          "name_ar": "سولتد كراميل لاتيه",
+          "price": 135,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Toffee Nut Cream",
+          "name_ar": "توفي نت كريم",
+          "price": 135,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Cinnamon Latte",
+          "name_ar": "سينامون لاتيه",
+          "price": 135,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Banana Bread Latte",
+          "name_ar": "بنانا بريد لاتيه",
+          "price": 140,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Pistachio Latte",
+          "name_ar": "بيستاشيو لاتيه",
+          "price": 160,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ice Drinks",
+      "name_ar": "المشروبات المثلجة",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Iced Americano",
+          "name_ar": "آيس أمريكانو",
+          "price": 100,
+          "sets": [
+            "syrup"
+          ]
+        },
+        {
+          "name": "Ice Latte",
+          "name_ar": "آيس لاتيه",
+          "price": 120,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce",
+            "premium"
+          ]
+        },
+        {
+          "name": "Ice Spanish Latte",
+          "name_ar": "آيس سبانش لاتيه",
+          "price": 140,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Ice Signature Spanish Latte",
+          "name_ar": "آيس سيجنتشر سبانش لاتيه",
+          "price": 140,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ],
+          "tags": [
+            "chef"
+          ]
+        },
+        {
+          "name": "Ice White Mocha",
+          "name_ar": "آيس وايت موكا",
+          "price": 140,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Ice Dark Mocha",
+          "name_ar": "آيس دارك موكا",
+          "price": 140,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Ice Caramel Macchiato",
+          "name_ar": "آيس كراميل ميكاتو",
+          "price": 140,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Ice Shaken Banana Latte",
+          "name_ar": "آيس شيكن بنانا لاتيه",
+          "price": 140,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Ice Vanilla Irish Cream",
+          "name_ar": "آيس فانيليا آيريش كريم",
+          "price": 140,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Ice Salted Caramel Latte",
+          "name_ar": "آيس سولتد كراميل لاتيه",
+          "price": 145,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Ice Shaken Caramel Latte",
+          "name_ar": "آيس شيكن كراميل لاتيه",
+          "price": 150,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Ice Caramel Macchiato (Sugar Free)",
+          "name_ar": "آيس كراميل ميكاتو بدون سكر",
+          "price": 150,
+          "sets": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Ice V60",
+          "name_ar": "آيس V60",
+          "price": 160
+        },
+        {
+          "name": "Ice Pistachio Latte",
+          "name_ar": "آيس بيستاشيو لاتيه",
+          "price": 160,
+          "sets": [
+            "milk",
+            "syrup",
+            "sauce"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Matcha",
+      "name_ar": "الماتشا",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Ice Matcha Original",
+          "name_ar": "آيس ماتشا أوريجينال",
+          "price": 105,
+          "sets": [
+            "milk",
+            "syrup"
+          ]
+        },
+        {
+          "name": "Hot Matcha Original",
+          "name_ar": "ماتشا أوريجينال ساخنة",
+          "price": 105,
+          "sets": [
+            "milk",
+            "syrup"
+          ]
+        },
+        {
+          "name": "Ice Matcha Honey",
+          "name_ar": "آيس ماتشا بالعسل",
+          "price": 115,
+          "sets": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Hot Matcha Honey",
+          "name_ar": "ماتشا بالعسل ساخنة",
+          "price": 115,
+          "sets": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Keto Matcha (Sugar Free)",
+          "name_ar": "كيتو ماتشا بدون سكر",
+          "price": 130,
+          "sets": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Matcha Cold Foam",
+          "name_ar": "ماتشا كولد فوم",
+          "price": 135,
+          "sets": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Ice Banana Matcha",
+          "name_ar": "آيس بنانا ماتشا",
+          "price": 135,
+          "sets": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Ice Strawberry Matcha",
+          "name_ar": "آيس ستروبيري ماتشا",
+          "price": 135,
+          "sets": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Ice Signature Spanish Matcha",
+          "name_ar": "آيس سيجنتشر سبانش ماتشا",
+          "price": 145,
+          "sets": [
+            "milk"
+          ],
+          "tags": [
+            "chef"
+          ]
+        },
+        {
+          "name": "Matcha Frappe",
+          "name_ar": "ماتشا فرابيه",
+          "price": 150,
+          "sets": [
+            "milk"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Frappe",
+      "name_ar": "الفرابيه",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Frappe Caffeine Nudge",
+          "name_ar": "فرابيه كافيين نادج",
+          "price": 150,
+          "sets": [
+            "milk",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Frappe Caramel",
+          "name_ar": "فرابيه كراميل",
+          "price": 160,
+          "sets": [
+            "milk",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Frappe Salted Caramel",
+          "name_ar": "فرابيه سولتد كراميل",
+          "price": 160,
+          "sets": [
+            "milk",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Frappe Crème Brûlée",
+          "name_ar": "فرابيه كريم بروليه",
+          "price": 160,
+          "sets": [
+            "milk",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Frappe White Mocha",
+          "name_ar": "فرابيه وايت موكا",
+          "price": 160,
+          "sets": [
+            "milk",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Frappe Raspberry White Mocha",
+          "name_ar": "فرابيه راسبيري وايت موكا",
+          "price": 160,
+          "sets": [
+            "milk",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Frappe Peanut Butter",
+          "name_ar": "فرابيه بينت بتر",
+          "price": 160,
+          "sets": [
+            "milk",
+            "sauce"
+          ]
+        },
+        {
+          "name": "Frappe Almond Mocha",
+          "name_ar": "فرابيه ألموند موكا",
+          "price": 165,
+          "sets": [
+            "milk",
+            "sauce"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Milk Shakes",
+      "name_ar": "الميلك شيك",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Yellow Shake",
+          "name_ar": "يلو شيك",
+          "price": 155
+        },
+        {
+          "name": "Red Shake",
+          "name_ar": "ريد شيك",
+          "price": 155
+        },
+        {
+          "name": "Pink Shake",
+          "name_ar": "بينك شيك",
+          "price": 155
+        },
+        {
+          "name": "Nutella Chocolate Chips",
+          "name_ar": "نوتيلا شوكليت شيبس",
+          "price": 160
+        },
+        {
+          "name": "Pistachio Shake",
+          "name_ar": "بيستاشيو شيك",
+          "price": 165
+        }
+      ]
+    },
+    {
+      "name": "Smoothies",
+      "name_ar": "السموزي",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Tropical Mandarin",
+          "name_ar": "تروبيكال يوسفي",
+          "price": 120
+        },
+        {
+          "name": "Summer Mango",
+          "name_ar": "سمر مانجو",
+          "price": 120
+        },
+        {
+          "name": "Sour Mango",
+          "name_ar": "ساور مانجو",
+          "price": 120
+        },
+        {
+          "name": "Summer Breeze",
+          "name_ar": "سمر بريز",
+          "price": 120
+        },
+        {
+          "name": "Sour Breeze",
+          "name_ar": "ساور بريز",
+          "price": 120
+        },
+        {
+          "name": "Citrus Breeze",
+          "name_ar": "سيتروس بريز",
+          "price": 120
+        },
+        {
+          "name": "Golden Tropic",
+          "name_ar": "جولدن تروبيك",
+          "price": 120
+        },
+        {
+          "name": "Mix Berries",
+          "name_ar": "ميكس بيريز",
+          "price": 120
+        },
+        {
+          "name": "Blue Pinacolada",
+          "name_ar": "بلو بينا كولادا",
+          "price": 120
+        },
+        {
+          "name": "Blue Island",
+          "name_ar": "بلو آيلاند",
+          "price": 125
+        },
+        {
+          "name": "Strawberry Lemonade",
+          "name_ar": "ستروبيري ليمونيد",
+          "price": 135
+        },
+        {
+          "name": "Yellow Lemonade",
+          "name_ar": "يلو ليمونيد",
+          "price": 135
+        }
+      ]
+    },
+    {
+      "name": "Fresh Juices",
+      "name_ar": "العصائر الفريش",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Lemon Mint",
+          "name_ar": "ليمون نعناع",
+          "price": 80
+        },
+        {
+          "name": "Orange Juice",
+          "name_ar": "عصير برتقال",
+          "price": 95
+        },
+        {
+          "name": "Mandarin Juice",
+          "name_ar": "عصير يوسفي",
+          "price": 95
+        }
+      ]
+    },
+    {
+      "name": "Italian Soda",
+      "name_ar": "الصودا الإيطالي",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Italian Soda Mix",
+          "name_ar": "صودا إيطالي ميكس",
+          "price": 100,
+          "sets": [
+            "fruit_syrup"
+          ]
+        },
+        {
+          "name": "Sparkling Mix",
+          "name_ar": "سباركلينج ميكس",
+          "price": 110
+        },
+        {
+          "name": "Italian Soda Blue Passion",
+          "name_ar": "صودا إيطالي بلو باشون",
+          "price": 95
+        },
+        {
+          "name": "Italian Soda Blueberry",
+          "name_ar": "صودا إيطالي بلوبيري",
+          "price": 95
+        },
+        {
+          "name": "Italian Soda Strawberry Passion",
+          "name_ar": "صودا إيطالي ستروبيري باشون",
+          "price": 95
+        },
+        {
+          "name": "Italian Soda Kiwi",
+          "name_ar": "صودا إيطالي كيوي",
+          "price": 95
+        },
+        {
+          "name": "Italian Soda Sour Mix",
+          "name_ar": "صودا إيطالي ساور ميكس",
+          "price": 100
+        },
+        {
+          "name": "Cherry Cola",
+          "name_ar": "تشيري كولا",
+          "price": 100
+        }
+      ]
+    },
+    {
+      "name": "Turkish Coffee",
+      "name_ar": "القهوة التركي",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Turkish Coffee",
+          "name_ar": "قهوة تركي",
+          "sizes": {
+            "S": 60,
+            "D": 75
+          },
+          "sets": [
+            "sugar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tea",
+      "name_ar": "الشاي",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Ice Tea Mix",
+          "name_ar": "آيس تي ميكس",
+          "price": 90
+        },
+        {
+          "name": "Ice Tea Peach",
+          "name_ar": "آيس تي خوخ",
+          "price": 85
+        },
+        {
+          "name": "Ice Tea Hibiscus",
+          "name_ar": "آيس تي كركديه",
+          "price": 85
+        },
+        {
+          "name": "Ice Tea Lavender Lemon",
+          "name_ar": "آيس تي لافندر ليمون",
+          "price": 85
+        },
+        {
+          "name": "Hot Tea",
+          "name_ar": "شاي ساخن",
+          "price": 50,
+          "sets": [
+            "sugar"
+          ]
+        },
+        {
+          "name": "Milk Tea",
+          "name_ar": "شاي بلبن",
+          "price": 70,
+          "sets": [
+            "sugar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Red Bull",
+      "name_ar": "ريد بول",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Red Bull Classic",
+          "name_ar": "ريد بول كلاسيك",
+          "price": 95
+        },
+        {
+          "name": "Red Bull Mix",
+          "name_ar": "ريد بول ميكس",
+          "price": 130,
+          "sets": [
+            "fruit_syrup"
+          ]
+        },
+        {
+          "name": "Red Bull Espresso",
+          "name_ar": "ريد بول اسبريسو",
+          "price": 140
+        }
+      ]
+    },
+    {
+      "name": "Water & Soft Drinks",
+      "name_ar": "المياه والكانز",
+      "station": "bar",
+      "note": "Syrups, sauces, premium flavors and alternative milk can be added inside each drink",
+      "note_ar": "السيرب والصوص والنكهات واللبن البديل بتختارهم من جوه كل مشروب",
+      "items": [
+        {
+          "name": "Water",
+          "name_ar": "مياه",
+          "price": 20
+        },
+        {
+          "name": "Soft Drink Can",
+          "name_ar": "كانز",
+          "price": 20
+        },
+        {
+          "name": "Sparkling Water",
+          "name_ar": "مياه فوارة",
+          "price": 40
+        }
+      ]
+    },
+    {
+      "name": "Breakfast & Brunch",
+      "name_ar": "الفطار والبرانش",
+      "station": "kitchen",
+      "items": [
+        {
+          "name": "Mix Cheese Sandwich",
+          "name_ar": "ساندوتش ميكس جبن",
+          "price": 145
+        },
+        {
+          "name": "Smoked Beef Sandwich",
+          "name_ar": "ساندوتش سموكد بيف",
+          "price": 155
+        },
+        {
+          "name": "Smoked Turkey Sandwich",
+          "name_ar": "ساندوتش سموكد تركي",
+          "price": 155
+        },
+        {
+          "name": "Chicken Ranch Sandwich",
+          "name_ar": "ساندوتش تشيكن رانش",
+          "price": 160
+        },
+        {
+          "name": "Honey Chicken Wrap",
+          "name_ar": "راب هاني تشيكن",
+          "price": 180
+        },
+        {
+          "name": "Spanioli Omelet",
+          "name_ar": "أومليت سبانيولي",
+          "price": 170
+        },
+        {
+          "name": "Mushroom Egg Tortilla",
+          "name_ar": "تورتيلا بيض ومشروم",
+          "price": 170
+        },
+        {
+          "name": "Mushroom Chicken Tortilla",
+          "name_ar": "تورتيلا فراخ ومشروم",
+          "price": 210
+        },
+        {
+          "name": "Caesar's Secret Salad",
+          "name_ar": "سلطة سيزر سيكريت",
+          "price": 170
+        },
+        {
+          "name": "French Toast Caramel Bliss",
+          "name_ar": "فرنش توست كراميل",
+          "price": 160
+        },
+        {
+          "name": "Smokey Smashed Croissant",
+          "name_ar": "كرواسون سموكي سماشد",
+          "price": 160
+        },
+        {
+          "name": "Turkey Scramble Panuozzo",
+          "name_ar": "بانوتزو تركي سكرامبل",
+          "price": 195
+        }
+      ]
+    },
+    {
+      "name": "Dessert",
+      "name_ar": "الحلويات",
+      "station": "kitchen",
+      "items": [
+        {
+          "name": "English Cake",
+          "name_ar": "إنجلش كيك",
+          "price": 60
+        },
+        {
+          "name": "Original Cookies",
+          "name_ar": "كوكيز أوريجينال",
+          "price": 70
+        },
+        {
+          "name": "Chocolate Cookies",
+          "name_ar": "كوكيز شوكولاتة",
+          "price": 70
+        },
+        {
+          "name": "Red Velvet Cookies",
+          "name_ar": "كوكيز ريد فلفيت",
+          "price": 70
+        },
+        {
+          "name": "Nutella Donuts",
+          "name_ar": "دونتس نوتيلا",
+          "price": 70
+        },
+        {
+          "name": "Danish Crème Brûlée",
+          "name_ar": "دانيش كريم بروليه",
+          "price": 100
+        },
+        {
+          "name": "Honey Cake",
+          "name_ar": "هاني كيك",
+          "price": 120
+        },
+        {
+          "name": "Brownies Cake",
+          "name_ar": "براونيز كيك",
+          "price": 120
+        },
+        {
+          "name": "Cookies Cake Nutella",
+          "name_ar": "كوكيز كيك نوتيلا",
+          "price": 120
+        },
+        {
+          "name": "Cookies Cake Kinder",
+          "name_ar": "كوكيز كيك كيندر",
+          "price": 130
+        },
+        {
+          "name": "Chocolate Fudge",
+          "name_ar": "شوكليت فادج",
+          "price": 135
+        },
+        {
+          "name": "Red Velvet Cake",
+          "name_ar": "ريد فلفيت كيك",
+          "price": 135
+        },
+        {
+          "name": "Cinnamon Roll",
+          "name_ar": "سينابون",
+          "price": 135
+        },
+        {
+          "name": "Tiramisu",
+          "name_ar": "تيراميسو",
+          "price": 150
+        },
+        {
+          "name": "Plain Cheese Cake",
+          "name_ar": "تشيز كيك سادة",
+          "price": 150
+        }
+      ]
+    }
+  ]
+}

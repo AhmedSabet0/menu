@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Log in</title>
+  <link rel="manifest" href="/static/manifest.webmanifest"><meta name="theme-color" content="#1a2150">
+  <link rel="icon" href="/static/icons/icon-192.png"><link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/static/css/fonts.css"><link rel="stylesheet" href="/static/css/app.css">
+  <style>
+    body { min-height: 100vh; display: grid; place-items: center; padding: 20px 16px; }
+    .box { width: 100%; max-width: 400px; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .top img { width: 44px; height: 44px; border-radius: 10px; }
+    .paper { padding: 26px 24px; }
+  </style>
+</head>
+<body data-title="Log in">
+  <main class="box">
+    <div class="top"><img src="/static/icons/icon-192.png" alt="QR Order"><button class="link" id="lang"></button></div>
+    <div class="paper">
+      <h1 data-t="Log in"></h1>
+      <p class="muted" data-t="Owners, managers, cashiers, waiters, chefs and baristas all log in here."></p>
+      <form id="f">
+        <div class="field"><label for="email" data-t="Email"></label><input id="email" name="email" type="email" dir="ltr" required autocomplete="username"></div>
+        <div class="field"><label for="password" data-t="Password"></label><input id="password" name="password" type="password" dir="ltr" required autocomplete="current-password"></div>
+        <button class="btn block" data-t="Log in"></button>
+      </form>
+    </div>
+    <p class="center" id="signup" style="margin:18px auto" hidden><span data-t="New restaurant or café?"></span> <a href="/signup" data-t="Create an account"></a></p>
+  </main>
+  <script src="/static/js/common.js"></script><script src="/static/js/staff.js"></script>
+  <script>
+    if (Auth.token && Auth.user) location.replace(homeFor(Auth.user.role));
+    startStaff(async () => {
+      const lang = document.getElementById("lang"); lang.textContent = LANG === "ar" ? "English" : t("_arabic"); lang.onclick = switchLang;
+      document.getElementById("f").onsubmit = e => {
+        e.preventDefault();
+        busy(e.target.querySelector("button"), async () => {
+          const r = await api("/api/auth/login", { method: "POST", auth: false, body: { email: e.target.email.value, password: e.target.password.value } });
+          Auth.save(r.access_token, r.user);
+          location.href = homeFor(r.user.role);
+        });
+      };
+      const s = await api("/api/auth/signup-status", { auth: false });
+      document.getElementById("signup").hidden = !s.allowed;
+    });
+  </script>
+</body>
+</html>

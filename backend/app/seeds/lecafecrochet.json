@@ -1,0 +1,1240 @@
+{
+  "tenant": {
+    "name": "Le Café Crochet",
+    "slug": "lecafecrochet",
+    "currency": "EGP",
+    "timezone": "Africa/Cairo",
+    "vat_rate": 14,
+    "service_rate": 0,
+    "vat_on_service": false,
+    "address": "Cross of Ring Road, Ismailia — next to CIB Bank",
+    "phone": "01010917376",
+    "branding": {
+      "primary": "#0d3b2e",
+      "accent": "#b8935a",
+      "bg": "#f6f1e6",
+      "logo_url": "/static/brand/lecafecrochet/logo.png",
+      "logo_wide_url": "/static/brand/lecafecrochet/logo-row.png",
+      "background_url": "/static/brand/lecafecrochet/paper.jpg",
+      "tagline": "Vrai délice",
+      "instagram": "lecafecrochet",
+      "whatsapp": "201010917376",
+      "price_note": "Prices include VAT",
+      "price_note_ar": "السعر شامل ضريبة القيمة المضافة",
+      "branches": [
+        {
+          "phone": "01010917376",
+          "address": "Cross of Ring Road, Ismailia — next to CIB Bank"
+        },
+        {
+          "phone": "01103388686",
+          "address": "24th October District — Ring Road & Foad Aziz St, Ismailia"
+        }
+      ]
+    },
+    "prices_include_vat": true
+  },
+  "users": [
+    {
+      "email": "owner@lecafecrochet.local",
+      "full_name": "Owner",
+      "role": "owner"
+    },
+    {
+      "email": "cashier@lecafecrochet.local",
+      "full_name": "Cashier",
+      "role": "cashier"
+    },
+    {
+      "email": "kitchen@lecafecrochet.local",
+      "full_name": "Kitchen",
+      "role": "kitchen"
+    },
+    {
+      "email": "bar@lecafecrochet.local",
+      "full_name": "Barista",
+      "role": "bar"
+    },
+    {
+      "email": "waiter@lecafecrochet.local",
+      "full_name": "Waiter",
+      "role": "waiter"
+    }
+  ],
+  "tables": [
+    {
+      "number": "1"
+    },
+    {
+      "number": "2"
+    },
+    {
+      "number": "3"
+    },
+    {
+      "number": "4"
+    },
+    {
+      "number": "5"
+    },
+    {
+      "number": "6"
+    },
+    {
+      "number": "7"
+    },
+    {
+      "number": "8"
+    },
+    {
+      "number": "9"
+    },
+    {
+      "number": "10"
+    }
+  ],
+  "size_group": {
+    "name": "Size",
+    "name_ar": "الحجم"
+  },
+  "croissant_label": {
+    "name": "Croissant",
+    "name_ar": "كرواسون"
+  },
+  "size_labels": {
+    "M": {
+      "name": "Medium",
+      "name_ar": "وسط"
+    },
+    "L": {
+      "name": "Large",
+      "name_ar": "كبير"
+    },
+    "S": {
+      "name": "Single",
+      "name_ar": "سنجل"
+    },
+    "D": {
+      "name": "Double",
+      "name_ar": "دبل"
+    }
+  },
+  "option_sets": {
+    "milk": {
+      "name": "Milk",
+      "name_ar": "نوع اللبن",
+      "required": true,
+      "multi": false,
+      "choices": [
+        {
+          "name": "Full Cream Milk",
+          "name_ar": "كامل الدسم",
+          "price": 0
+        },
+        {
+          "name": "Skimmed Milk",
+          "name_ar": "خالي الدسم",
+          "price": 0
+        },
+        {
+          "name": "Coconut Milk",
+          "name_ar": "حليب جوز الهند",
+          "price": 0
+        }
+      ]
+    },
+    "sugar": {
+      "name": "Sugar",
+      "name_ar": "السكر",
+      "required": true,
+      "multi": false,
+      "choices": [
+        {
+          "name": "No Sugar",
+          "name_ar": "سادة",
+          "price": 0
+        },
+        {
+          "name": "Medium Sugar",
+          "name_ar": "مظبوط",
+          "price": 0
+        },
+        {
+          "name": "Extra Sugar",
+          "name_ar": "زيادة",
+          "price": 0
+        }
+      ]
+    },
+    "coffee_extras": {
+      "name": "Extras",
+      "name_ar": "إضافات",
+      "required": false,
+      "multi": true,
+      "choices": [
+        {
+          "name": "Extra Espresso Shot",
+          "name_ar": "شوت اسبريسو إضافي",
+          "price": 25
+        },
+        {
+          "name": "Extra Chocolate Sauce",
+          "name_ar": "صوص شوكولاتة",
+          "price": 25
+        },
+        {
+          "name": "Extra Caramel Sauce",
+          "name_ar": "صوص كراميل",
+          "price": 25
+        },
+        {
+          "name": "Extra Flavor",
+          "name_ar": "نكهة إضافية",
+          "price": 30
+        },
+        {
+          "name": "Extra Milk",
+          "name_ar": "لبن إضافي",
+          "price": 30
+        }
+      ]
+    },
+    "frappe_extras": {
+      "name": "Extras",
+      "name_ar": "إضافات",
+      "required": false,
+      "multi": true,
+      "choices": [
+        {
+          "name": "Extra Espresso Shot",
+          "name_ar": "شوت اسبريسو إضافي",
+          "price": 25
+        },
+        {
+          "name": "Extra Chocolate Sauce",
+          "name_ar": "صوص شوكولاتة",
+          "price": 25
+        },
+        {
+          "name": "Extra Caramel Sauce",
+          "name_ar": "صوص كراميل",
+          "price": 25
+        },
+        {
+          "name": "Extra Nutella",
+          "name_ar": "نوتيلا إضافية",
+          "price": 30
+        },
+        {
+          "name": "Extra Ice Cream",
+          "name_ar": "آيس كريم إضافي",
+          "price": 40
+        },
+        {
+          "name": "Extra Topping",
+          "name_ar": "توبينج إضافي",
+          "price": 45
+        }
+      ]
+    },
+    "shake_extras": {
+      "name": "Extras",
+      "name_ar": "إضافات",
+      "required": false,
+      "multi": true,
+      "choices": [
+        {
+          "name": "Extra Chocolate Sauce",
+          "name_ar": "صوص شوكولاتة",
+          "price": 25
+        },
+        {
+          "name": "Extra Caramel Sauce",
+          "name_ar": "صوص كراميل",
+          "price": 25
+        },
+        {
+          "name": "Extra Nutella",
+          "name_ar": "نوتيلا إضافية",
+          "price": 30
+        },
+        {
+          "name": "Extra Ice Cream",
+          "name_ar": "آيس كريم إضافي",
+          "price": 40
+        }
+      ]
+    },
+    "bread_note": {
+      "name": "Bread",
+      "name_ar": "نوع العيش",
+      "required": true,
+      "multi": false,
+      "choices": [
+        {
+          "name": "Vienna",
+          "name_ar": "فينا",
+          "price": 0
+        },
+        {
+          "name": "Ciabatta",
+          "name_ar": "شياباتا",
+          "price": 0
+        },
+        {
+          "name": "Toast",
+          "name_ar": "توست",
+          "price": 0
+        },
+        {
+          "name": "Focaccia",
+          "name_ar": "فوكاتشا",
+          "price": 0
+        }
+      ]
+    }
+  },
+  "categories": [
+    {
+      "name": "Espresso Base",
+      "name_ar": "الإسبريسو",
+      "station": "bar",
+      "note": "Milk options: Full Cream · Skimmed · Coconut",
+      "note_ar": "متوفر اختيارات من اللبن: كامل الدسم · خالي الدسم · جوز الهند",
+      "items": [
+        {
+          "name": "Espresso",
+          "name_ar": "اسبريسو",
+          "sizes": {
+            "M": 60,
+            "L": 80
+          },
+          "sets": [
+            "coffee_extras"
+          ]
+        },
+        {
+          "name": "Americano",
+          "name_ar": "أمريكانو",
+          "sizes": {
+            "M": 70,
+            "L": 85
+          },
+          "sets": [
+            "coffee_extras"
+          ]
+        },
+        {
+          "name": "Macchiato",
+          "name_ar": "ميكاتو",
+          "sizes": {
+            "M": 65,
+            "L": 80
+          },
+          "sets": [
+            "milk",
+            "coffee_extras"
+          ]
+        },
+        {
+          "name": "Cappuccino",
+          "name_ar": "كابتشينو",
+          "sizes": {
+            "M": 90,
+            "L": 115
+          },
+          "sets": [
+            "milk",
+            "coffee_extras"
+          ]
+        },
+        {
+          "name": "Cortado",
+          "name_ar": "كورتادو",
+          "price": 80,
+          "sets": [
+            "milk",
+            "coffee_extras"
+          ]
+        },
+        {
+          "name": "Café Latte",
+          "name_ar": "كافيه لاتيه",
+          "sizes": {
+            "M": 90,
+            "L": 115
+          },
+          "sets": [
+            "milk",
+            "coffee_extras"
+          ]
+        },
+        {
+          "name": "Flat White",
+          "name_ar": "فلات وايت",
+          "price": 90,
+          "sets": [
+            "milk",
+            "coffee_extras"
+          ]
+        },
+        {
+          "name": "Spanish Latte",
+          "name_ar": "سبانش لاتيه",
+          "price": 125,
+          "sets": [
+            "milk",
+            "coffee_extras"
+          ]
+        },
+        {
+          "name": "Pistachio Latte",
+          "name_ar": "بيستاشيو لاتيه",
+          "price": 145,
+          "sets": [
+            "milk",
+            "coffee_extras"
+          ]
+        },
+        {
+          "name": "Affogato",
+          "name_ar": "أفوجاتو",
+          "price": 80,
+          "description": "Espresso poured over ice cream"
+        }
+      ]
+    },
+    {
+      "name": "Over Ice",
+      "name_ar": "قهوة مثلجة",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Iced Caramel Macchiato",
+          "name_ar": "آيس كراميل ميكاتو",
+          "price": 125,
+          "sets": [
+            "milk",
+            "coffee_extras"
+          ]
+        },
+        {
+          "name": "Iced Latte",
+          "name_ar": "آيس لاتيه",
+          "price": 120,
+          "sets": [
+            "milk",
+            "coffee_extras"
+          ]
+        },
+        {
+          "name": "Iced Spanish Latte",
+          "name_ar": "آيس سبانش لاتيه",
+          "price": 135,
+          "sets": [
+            "milk",
+            "coffee_extras"
+          ]
+        },
+        {
+          "name": "Iced Pistachio Latte",
+          "name_ar": "آيس بيستاشيو لاتيه",
+          "price": 150,
+          "sets": [
+            "milk",
+            "coffee_extras"
+          ]
+        },
+        {
+          "name": "Iced Americano",
+          "name_ar": "آيس أمريكانو",
+          "price": 85,
+          "sets": [
+            "coffee_extras"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Turkish & French",
+      "name_ar": "قهوة تركي وفرنساوي",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Turkish Coffee",
+          "name_ar": "قهوة تركي",
+          "sizes": {
+            "S": 50,
+            "D": 75
+          },
+          "sets": [
+            "sugar"
+          ]
+        },
+        {
+          "name": "French Coffee",
+          "name_ar": "قهوة فرنساوي",
+          "sizes": {
+            "S": 65,
+            "D": 80
+          },
+          "sets": [
+            "sugar"
+          ]
+        },
+        {
+          "name": "French Hazelnut",
+          "name_ar": "فرنساوي بالبندق",
+          "sizes": {
+            "S": 70,
+            "D": 85
+          },
+          "sets": [
+            "sugar"
+          ]
+        },
+        {
+          "name": "Nutella Coffee",
+          "name_ar": "قهوة بالنوتيلا",
+          "sizes": {
+            "S": 85,
+            "D": 120
+          }
+        },
+        {
+          "name": "Caramel Coffee",
+          "name_ar": "قهوة كراميل",
+          "sizes": {
+            "S": 65,
+            "D": 80
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mocha & Chocolates",
+      "name_ar": "موكا وشوكولاتة",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Hot Chocolate",
+          "name_ar": "شوكولاتة ساخنة",
+          "sizes": {
+            "M": 115,
+            "L": 155
+          },
+          "sets": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Iced Chocolate",
+          "name_ar": "شوكولاتة مثلجة",
+          "price": 135,
+          "sets": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Hot Mocha",
+          "name_ar": "موكا ساخنة",
+          "sizes": {
+            "M": 110,
+            "L": 145
+          },
+          "sets": [
+            "milk",
+            "coffee_extras"
+          ]
+        },
+        {
+          "name": "Hot White Mocha",
+          "name_ar": "وايت موكا ساخنة",
+          "sizes": {
+            "M": 100,
+            "L": 135
+          },
+          "sets": [
+            "milk",
+            "coffee_extras"
+          ]
+        },
+        {
+          "name": "Iced Mocha",
+          "name_ar": "موكا مثلجة",
+          "price": 140,
+          "sets": [
+            "milk",
+            "coffee_extras"
+          ]
+        },
+        {
+          "name": "Iced White Mocha",
+          "name_ar": "وايت موكا مثلجة",
+          "price": 115,
+          "sets": [
+            "milk",
+            "coffee_extras"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Matcha",
+      "name_ar": "الماتشا",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Hot Matcha Latte",
+          "name_ar": "ماتشا لاتيه ساخنة",
+          "price": 75,
+          "sets": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Iced Matcha Latte",
+          "name_ar": "ماتشا لاتيه مثلجة",
+          "price": 120,
+          "sets": [
+            "milk"
+          ]
+        },
+        {
+          "name": "Iced Espresso Matcha",
+          "name_ar": "ماتشا اسبريسو مثلجة",
+          "price": 135
+        },
+        {
+          "name": "Strawberry Matcha",
+          "name_ar": "ماتشا بالفراولة",
+          "price": 110
+        },
+        {
+          "name": "Coconut Matcha",
+          "name_ar": "ماتشا بجوز الهند",
+          "price": 145
+        }
+      ]
+    },
+    {
+      "name": "Tea & Herbs",
+      "name_ar": "الشاي والأعشاب",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Red Tea",
+          "name_ar": "شاي أحمر",
+          "price": 40,
+          "sets": [
+            "sugar"
+          ]
+        },
+        {
+          "name": "Green Leaves Tea",
+          "name_ar": "شاي أخضر",
+          "price": 40
+        },
+        {
+          "name": "Orange Cider",
+          "name_ar": "أورنج سيدر",
+          "price": 65
+        },
+        {
+          "name": "Flavor Tea",
+          "name_ar": "شاي فواكه",
+          "price": 45
+        },
+        {
+          "name": "Spiced Chai Latte",
+          "name_ar": "شاي كرك",
+          "price": 70
+        },
+        {
+          "name": "Pineapple Iced Tea",
+          "name_ar": "شاي أناناس مثلج",
+          "price": 75
+        },
+        {
+          "name": "Cider",
+          "name_ar": "سيدر",
+          "price": 65,
+          "groups": [
+            {
+              "name": "Flavor",
+              "name_ar": "النكهة",
+              "required": true,
+              "choices": [
+                {
+                  "name": "Apple Cinnamon",
+                  "name_ar": "تفاح بالقرفة",
+                  "price": 0
+                },
+                {
+                  "name": "Pineapple",
+                  "name_ar": "أناناس",
+                  "price": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Frappe",
+      "name_ar": "فرابيه",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Espresso Frappe",
+          "name_ar": "اسبريسو فرابيه",
+          "price": 135,
+          "sets": [
+            "frappe_extras"
+          ]
+        },
+        {
+          "name": "Caramel Frappe",
+          "name_ar": "كراميل فرابيه",
+          "price": 145,
+          "sets": [
+            "frappe_extras"
+          ]
+        },
+        {
+          "name": "Chocolate Frappe",
+          "name_ar": "شوكليت فرابيه",
+          "price": 145,
+          "sets": [
+            "frappe_extras"
+          ]
+        },
+        {
+          "name": "Brownies & Cookies Frappe",
+          "name_ar": "براونيز وكوكيز فرابيه",
+          "price": 145,
+          "sets": [
+            "frappe_extras"
+          ]
+        },
+        {
+          "name": "Mango Lassi",
+          "name_ar": "مانجو لاسي",
+          "price": 115
+        },
+        {
+          "name": "Kiwi Spearmint",
+          "name_ar": "كيوي بالنعناع",
+          "price": 170
+        },
+        {
+          "name": "Pineapple Frappe",
+          "name_ar": "أناناس فرابيه",
+          "price": 170
+        }
+      ]
+    },
+    {
+      "name": "Milk Shakes",
+      "name_ar": "ميلك شيك",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Mango Milkshake",
+          "name_ar": "ميلك شيك مانجو",
+          "price": 130,
+          "sets": [
+            "shake_extras"
+          ]
+        },
+        {
+          "name": "Vanilla Milkshake",
+          "name_ar": "ميلك شيك فانيليا",
+          "price": 130,
+          "sets": [
+            "shake_extras"
+          ]
+        },
+        {
+          "name": "Chocolate Milkshake",
+          "name_ar": "ميلك شيك شوكولاتة",
+          "price": 140,
+          "sets": [
+            "shake_extras"
+          ]
+        },
+        {
+          "name": "Caramel Milkshake",
+          "name_ar": "ميلك شيك كراميل",
+          "price": 130,
+          "sets": [
+            "shake_extras"
+          ]
+        },
+        {
+          "name": "Strawberry Milkshake",
+          "name_ar": "ميلك شيك فراولة",
+          "price": 130,
+          "sets": [
+            "shake_extras"
+          ]
+        },
+        {
+          "name": "Lotus Milkshake",
+          "name_ar": "ميلك شيك لوتس",
+          "price": 130,
+          "sets": [
+            "shake_extras"
+          ]
+        },
+        {
+          "name": "Oreo Milkshake",
+          "name_ar": "ميلك شيك أوريو",
+          "price": 140,
+          "sets": [
+            "shake_extras"
+          ]
+        },
+        {
+          "name": "Pineapple Milkshake",
+          "name_ar": "ميلك شيك أناناس",
+          "price": 165,
+          "sets": [
+            "shake_extras"
+          ]
+        },
+        {
+          "name": "Blueberry Milkshake",
+          "name_ar": "ميلك شيك توت أزرق",
+          "price": 175,
+          "sets": [
+            "shake_extras"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Smoothie",
+      "name_ar": "سموزي",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Blueberry Smoothie",
+          "name_ar": "سموزي توت أزرق",
+          "price": 160
+        },
+        {
+          "name": "Mango Smoothie",
+          "name_ar": "سموزي مانجو",
+          "price": 135
+        },
+        {
+          "name": "Kiwi Smoothie",
+          "name_ar": "سموزي كيوي",
+          "price": 155
+        },
+        {
+          "name": "Strawberry Smoothie",
+          "name_ar": "سموزي فراولة",
+          "price": 155
+        },
+        {
+          "name": "Mix Smoothie",
+          "name_ar": "سموزي ميكس",
+          "price": 160
+        },
+        {
+          "name": "Passion Fruit Smoothie",
+          "name_ar": "سموزي باشون فروت",
+          "price": 155
+        },
+        {
+          "name": "Peach Smoothie",
+          "name_ar": "سموزي خوخ",
+          "price": 155
+        },
+        {
+          "name": "Pineapple Smoothie",
+          "name_ar": "سموزي أناناس",
+          "price": 155
+        }
+      ]
+    },
+    {
+      "name": "Fresh Juice",
+      "name_ar": "عصائر فريش",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Mango Juice",
+          "name_ar": "عصير مانجو",
+          "price": 105
+        },
+        {
+          "name": "Strawberry Juice",
+          "name_ar": "عصير فراولة",
+          "price": 100
+        },
+        {
+          "name": "Lemon Juice",
+          "name_ar": "عصير ليمون",
+          "price": 60
+        },
+        {
+          "name": "Lemon Mint",
+          "name_ar": "ليمون نعناع",
+          "price": 65
+        },
+        {
+          "name": "Orange Juice",
+          "name_ar": "عصير برتقال",
+          "price": 80
+        },
+        {
+          "name": "Mandarin Juice",
+          "name_ar": "عصير يوسفي",
+          "price": 100
+        }
+      ]
+    },
+    {
+      "name": "Fizzy Drinks",
+      "name_ar": "مشروبات فوارة",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Soft Drink",
+          "name_ar": "مشروب غازي",
+          "price": 55,
+          "groups": [
+            {
+              "name": "Type",
+              "name_ar": "النوع",
+              "required": true,
+              "choices": [
+                {
+                  "name": "Pepsi",
+                  "name_ar": "بيبسي",
+                  "price": 0
+                },
+                {
+                  "name": "7UP",
+                  "name_ar": "سفن أب",
+                  "price": 0
+                },
+                {
+                  "name": "Mirinda",
+                  "name_ar": "ميرندا",
+                  "price": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Birell",
+          "name_ar": "بيريل",
+          "price": 60
+        },
+        {
+          "name": "Water",
+          "name_ar": "مياه",
+          "price": 20
+        },
+        {
+          "name": "Italian Soda Red Waves",
+          "name_ar": "صودا إيطالية ريد ويفز",
+          "price": 135
+        },
+        {
+          "name": "Italian Soda Blue Ocean",
+          "name_ar": "صودا إيطالية بلو أوشن",
+          "price": 140
+        },
+        {
+          "name": "Red Bull",
+          "name_ar": "ريد بول",
+          "price": 120
+        },
+        {
+          "name": "Red Bull Flavor",
+          "name_ar": "ريد بول بنكهة",
+          "price": 140
+        },
+        {
+          "name": "Red Bull Puree Fruit",
+          "name_ar": "ريد بول فروت بيوريه",
+          "price": 160
+        },
+        {
+          "name": "Hawaii Fizz",
+          "name_ar": "صودا باشون",
+          "price": 130
+        },
+        {
+          "name": "Breeze Fizz",
+          "name_ar": "صودا ليمون نعناع",
+          "price": 120
+        },
+        {
+          "name": "Kiwi Fizz",
+          "name_ar": "صودا كيوي",
+          "price": 140
+        },
+        {
+          "name": "Tropical Fizz",
+          "name_ar": "صودا مانجو أناناس",
+          "price": 110
+        }
+      ]
+    },
+    {
+      "name": "Sandwiches & Croissant",
+      "name_ar": "الساندوتشات والكرواسون",
+      "station": "kitchen",
+      "note": "Choose your bread — served with fresh vegetables and seasoning sauce",
+      "note_ar": "اختار نوع العيش — مع خضروات طازة وصوص",
+      "items": [
+        {
+          "name": "Smoked Turkey",
+          "name_ar": "رومي مدخن",
+          "bread": 160,
+          "croissant": 170
+        },
+        {
+          "name": "Rosemary Turkey",
+          "name_ar": "رومي بالروزماري",
+          "bread": 175,
+          "croissant": 170
+        },
+        {
+          "name": "Beef Bacon",
+          "name_ar": "بيف بيكون",
+          "bread": 180,
+          "croissant": 175
+        },
+        {
+          "name": "Roast Beef",
+          "name_ar": "روست بيف",
+          "bread": 180,
+          "croissant": 175
+        },
+        {
+          "name": "Turkey Breast",
+          "name_ar": "صدور الرومي",
+          "bread": 175,
+          "croissant": 170
+        },
+        {
+          "name": "Mix Cheese",
+          "name_ar": "مشكل جبن",
+          "bread": 125,
+          "croissant": 140
+        },
+        {
+          "name": "Cheddar",
+          "name_ar": "جبن شيدر",
+          "bread": 130,
+          "croissant": 145
+        },
+        {
+          "name": "Mozzarella",
+          "name_ar": "موزاريلا",
+          "bread": 120,
+          "croissant": 125
+        },
+        {
+          "name": "Spiced Cheese",
+          "name_ar": "جبن متبلة",
+          "bread": 130,
+          "croissant": 135
+        },
+        {
+          "name": "Basturma",
+          "name_ar": "بسطرمة",
+          "bread": 160,
+          "croissant": 175
+        }
+      ]
+    },
+    {
+      "name": "Fresh Bakery",
+      "name_ar": "المخبوزات الطازجة",
+      "station": "kitchen",
+      "note": "Buy any 2 stuffed croissants & get 1 donut for FREE!",
+      "note_ar": "اشتري 2 كرواسون محشي وخد دونتس هدية!",
+      "items": [
+        {
+          "name": "Plain Croissant",
+          "name_ar": "كرواسون سادة",
+          "price": 95
+        },
+        {
+          "name": "Chocolate Croissant",
+          "name_ar": "كرواسون شوكولاتة",
+          "price": 110
+        },
+        {
+          "name": "Almond Croissant",
+          "name_ar": "كرواسون لوز",
+          "price": 135
+        },
+        {
+          "name": "Donuts",
+          "name_ar": "دونتس",
+          "price": 60
+        },
+        {
+          "name": "Pain Suisse",
+          "name_ar": "بان سويس",
+          "price": 110
+        },
+        {
+          "name": "Oatmeal Cookies",
+          "name_ar": "كوكيز الشوفان",
+          "price": 65
+        },
+        {
+          "name": "Chocolate Cookies",
+          "name_ar": "كوكيز الشوكولاتة",
+          "price": 80
+        },
+        {
+          "name": "Cinnamon Roll",
+          "name_ar": "سينابون",
+          "price": 120
+        },
+        {
+          "name": "Muffins",
+          "name_ar": "مافن",
+          "price": 90
+        },
+        {
+          "name": "Pain Suisse Blueberry",
+          "name_ar": "بان سويس التوت",
+          "price": 120
+        },
+        {
+          "name": "Pate Roumy",
+          "name_ar": "باتيه رومي",
+          "price": 85
+        },
+        {
+          "name": "Pate Zaatar",
+          "name_ar": "باتيه زعتر",
+          "price": 80
+        },
+        {
+          "name": "Croissant Cigar Coffee Cream",
+          "name_ar": "كرواسون سيجار بكريمة القهوة",
+          "price": 105
+        }
+      ]
+    },
+    {
+      "name": "Desserts",
+      "name_ar": "الحلويات",
+      "station": "kitchen",
+      "items": [
+        {
+          "name": "Tartlet",
+          "name_ar": "تارتلت",
+          "price": 70
+        },
+        {
+          "name": "Tiramisu",
+          "name_ar": "تيراميسو",
+          "price": 155
+        },
+        {
+          "name": "Cheesecake",
+          "name_ar": "تشيز كيك",
+          "price": 155
+        },
+        {
+          "name": "Brownies",
+          "name_ar": "براونيز",
+          "price": 135,
+          "description": "Topped with ice cream"
+        },
+        {
+          "name": "Chocolate Fudge",
+          "name_ar": "شوكليت فادج",
+          "price": 150
+        },
+        {
+          "name": "Ice Cream",
+          "name_ar": "آيس كريم",
+          "price": 80,
+          "groups": [
+            {
+              "name": "Flavor",
+              "name_ar": "النكهة",
+              "required": true,
+              "choices": [
+                {
+                  "name": "Chocolate",
+                  "name_ar": "شوكولاتة",
+                  "price": 0
+                },
+                {
+                  "name": "Vanilla",
+                  "name_ar": "فانيليا",
+                  "price": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Cookies Cake",
+          "name_ar": "كوكيز كيك",
+          "price": 125
+        },
+        {
+          "name": "Cherry Cake",
+          "name_ar": "كيكة الكرز",
+          "price": 150
+        },
+        {
+          "name": "Ferrero Rocher Cake",
+          "name_ar": "كيكة فيريرو روشيه",
+          "price": 165
+        },
+        {
+          "name": "Chocolate Mousse",
+          "name_ar": "موس شوكولاتة",
+          "price": 155
+        },
+        {
+          "name": "Pistachio Mousse",
+          "name_ar": "موس فستق",
+          "price": 165
+        },
+        {
+          "name": "Chocolate Coffee Bean",
+          "name_ar": "حبوب شوكولاتة بالقهوة",
+          "price": 130
+        }
+      ]
+    },
+    {
+      "name": "Salad",
+      "name_ar": "السلطات",
+      "station": "kitchen",
+      "items": [
+        {
+          "name": "Green Salad",
+          "name_ar": "سلطة خضراء",
+          "price": 75
+        },
+        {
+          "name": "Mexican Chicken Salad",
+          "name_ar": "سلطة فراخ مكسيكي",
+          "price": 170
+        }
+      ]
+    }
+  ]
+}

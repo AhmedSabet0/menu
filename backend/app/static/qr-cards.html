@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QR cards</title>
+  <link rel="stylesheet" href="/static/css/fonts.css"><link rel="stylesheet" href="/static/css/app.css">
+  <style>
+    @page { size: A4; margin: 0; }
+    .bar { position: sticky; top: 0; z-index: 5; background: var(--ink); color: #fff; padding: 12px 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; } .bar p { margin: 0; font-size: 14px; }
+    .bar .btn { background: #fff; color: var(--ink); border-color: #fff; }
+    .sheet { width: 210mm; height: 297mm; margin: 18px auto; background: #fff; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; page-break-after: always; break-after: page; overflow: hidden; }
+    .card { border: 1px dashed #bbb; padding: 9mm 8mm; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; background: var(--bg); color: var(--ink2); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card .brand { min-height: 22mm; display: grid; place-items: center; } .card .brand img { max-height: 22mm; max-width: 72mm; } .card .brand b { font: 700 8mm/1.15 var(--head), "Tajawal", sans-serif; color: var(--hc); }
+    .card .qr { background: #fff; padding: 4mm; border-radius: 4mm; } .card .qr img { width: 56mm; height: 56mm; display: block; image-rendering: pixelated; }
+    .card .say { font: 700 5.2mm/1.45 "Tajawal", "Inter", sans-serif; } .card .say span { display: block; font-size: 3.7mm; font-weight: 500; }
+    .card .no { font: 700 6.4mm/1 "Tajawal", "Inter", sans-serif; background: var(--p); color: var(--on); border-radius: 99mm; padding: 2.6mm 7mm 2.2mm; }
+    @media print { body { background: #fff; } body * { visibility: visible; } .bar, .toast-wrap { display: none; } .sheet { margin: 0; } }
+    @media screen and (max-width: 820px) { .sheet { zoom: .45; } }
+  </style>
+</head>
+<body data-title="QR cards">
+  <div class="bar"><button class="btn" id="print" data-t="Print"></button><p data-t="Four cards on each A4 page. Cut along the dashed lines. Turn on background graphics in the print window to keep the colours."></p></div>
+  <div id="sheets"></div>
+  <script src="/static/js/common.js"></script><script src="/static/js/staff.js"></script>
+  <script>
+  const user = Auth.require(["owner", "manager"]);
+  if (user) startStaff(async () => {
+    const [tables, s, ar, en] = await Promise.all([api("/api/tables"), api("/api/settings"), ...["ar", "en"].map(l => fetch(`/static/i18n/${l}.json`).then(r => r.json()))]);
+    const b = s.branding, on = tables.filter(x => x.is_active), root = document.documentElement.style, css = v => /^#[0-9a-f]{3,8}$/i.test(v || "") ? v : null;
+    root.setProperty("--bg", css(b.bg) || "#fff"); root.setProperty("--ink2", css(b.ink) || "#222"); root.setProperty("--p", css(b.primary) || "#1a2150"); root.setProperty("--on", css(b.on_primary) || "#fff");
+    root.setProperty("--hc", css(b.heading_color) || css(b.primary) || "#1a2150"); root.setProperty("--head", `"${(b.heading_font || "Playfair Display").replace(/[^\w ]/g, "")}"`);
+    const logo = b.logo_wide_url || b.logo_url;
+    const card = x => `<div class="card"><div class="brand">${logo ? `<img src="${esc(logo)}" alt="">` : `<b>${esc(s.name)}</b>`}</div><div class="qr"><img src="${x.qr_url}" alt=""></div>
+      <div class="say">${esc(ar.scan_to_order)}<span dir="ltr">${esc(en.scan_to_order)}</span></div><div class="no">${esc(ar.table)} ${esc(x.number)}</div></div>`;
+    let html = ""; for (let i = 0; i < on.length; i += 4) html += `<div class="sheet" dir="rtl">${on.slice(i, i + 4).map(card).join("")}</div>`;
+    document.getElementById("sheets").innerHTML = html || `<div class="empty">${t("No tables yet.")}</div>`;
+    document.getElementById("print").onclick = async () => { await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r))); window.print(); };
+  });
+  </script>
+</body>
+</html>

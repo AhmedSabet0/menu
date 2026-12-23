@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Cashier</title>
+  <link rel="manifest" href="/static/manifest.webmanifest"><meta name="theme-color" content="#1a2150"><link rel="icon" href="/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/static/css/fonts.css"><link rel="stylesheet" href="/static/css/app.css">
+  <style>
+    .layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .open { display: grid; gap: 8px; } .open button { border: 0; border-radius: var(--r); background: var(--paper); padding: 12px 14px; text-align: start; }
+    .open button.on { outline: 3px solid var(--carbon); } .open button.bill-req { background: var(--pink); color: var(--pink-ink); } .open .no { font-size: 19px; font-weight: 800; }
+    .pay { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; } .bill h2 { margin-bottom: 6px; } .bill .cols { margin-top: 14px; }
+    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } .open { grid-auto-flow: column; grid-auto-columns: minmax(160px, 1fr); overflow-x: auto; padding: 3px; margin: -3px; } }
+    @media print { @page { margin: 3mm; } #print-area { width: 74mm; font: 11.5px/1.5 "Alexandria", sans-serif; color: #000; }
+      #print-area h2 { font-size: 16px; text-align: center; } #print-area p { margin: 0; text-align: center; } #print-area .r { display: flex; justify-content: space-between; gap: 8px; } #print-area hr { border: 0; border-top: 1px dashed #000; margin: 5px 0; } #print-area .t { font-size: 15px; font-weight: 800; } #print-area img { width: 28mm; display: block; margin: 6px auto 2px; } }
+  </style>
+</head>
+<body data-title="Cashier">
+  <main class="container">
+    <div class="tabs" style="margin-bottom:14px"><button class="tab on" data-v="open" data-t="Open tables"></button><button class="tab" data-v="done" data-t="Today's receipts"></button></div>
+    <div id="view-open" class="layout"><div class="open" id="sessions"></div><div id="detail"></div></div>
+    <div id="view-done" hidden></div>
+  </main>
+  <div id="print-area"></div>
+  <script src="/static/js/common.js"></script><script src="/static/js/staff.js"></script>
+  <script>
+  const user = Auth.require(["cashier", "owner", "manager"]);
+  let sessions = [], selected = null, form = { discount: "", guests: "" };
+  const $ = id => document.getElementById(id);
+  document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b));
+    $("view-open").hidden = b.dataset.v !== "open"; $("view-done").hidden = b.dataset.v !== "done";
+    if (b.dataset.v === "done") loadReceipts();
+  });
+
+  async function load() {
+    try { sessions = await api("/api/sessions?status=open"); } catch (e) { return toast(e.message, "bad"); }
+    if (!sessions.find(s => s.id === selected)) selected = null;
+    $("sessions").innerHTML = sessions.map(s => {
+      const waiting = s.orders.flatMap(o => o.items).filter(i => ["pending", "preparing", "ready"].includes(i.status)).length;
+      return `<button data-id="${s.id}" class="${s.id === selected ? "on" : ""} ${s.bill_requested ? "bill-req" : ""}"><div class="row between"><span class="no">${t("Table {n}", { n: esc(s.table_number) })}</span><b class="num">${fmt.money(s.totals.total)}</b></div>
+        <div class="small">${s.bill_requested ? `<b>${t("Wants the bill")}</b>` : waiting ? t("{n} not served yet", { n: waiting }) : t("Everything served")}</div></button>`;
+    }).join("") || `<div class="paper empty">${t("No open tables.")}</div>`;
+    $("sessions").querySelectorAll("button").forEach(b => b.onclick = () => { if (selected !== +b.dataset.id) form = { discount: "", guests: "" }; selected = +b.dataset.id; load(); });
+    if (!(document.activeElement?.closest("#detail") && document.activeElement.matches("input"))) detail();
+  }
+  function detail() {
+    const s = sessions.find(x => x.id === selected);
+    if (!s) { $("detail").innerHTML = sessions.length ? `<div class="paper empty">${t("Choose a table to see its bill.")}</div>` : ""; return; }
+    const x = s.totals, l = (a, v, c = "") => `<div class="l ${c}"><span>${a}</span><span>${v}</span></div>`;
+    $("detail").innerHTML = `<div class="bill"><div class="head"><h2>${t("Table {n}", { n: esc(s.table_number) })}</h2>${s.bill_requested ? `<button class="btn sm plain" id="seen">${t("Bill is on its way")}</button>` : `<span class="small muted">${t("Since {x}", { x: fmt.time(s.opened_at) })}</span>`}</div>
+      <table>${s.orders.flatMap(o => o.items.map(i => `<tr><td>${i.qty} × ${esc(nameOf(i))}${i.options?.length ? `<div class="small muted">${esc(optsOf(i))}</div>` : ""}</td>
+        <td><span class="chip ${i.status}">${t(i.status)}</span></td><td class="n">${i.status === "cancelled" ? "–" : fmt.money(i.line_total)}</td>
+        <td class="n">${["cancelled", "served"].includes(i.status) ? "" : `<button class="link small" data-void="${i.id}">${t("Cancel")}</button>`}</td></tr>`)).join("")}</table>
+      <div style="margin-top:12px" id="sums"></div>
+      <div class="cols">${fieldHtml({ name: "discount", label: t("Discount ({c})", { c: CUR.code }), type: "number", step: "0.01", value: form.discount, hint: t("Taken off before service and VAT") })}
+        ${fieldHtml({ name: "guests", label: t("Guests"), type: "number", min: 1, step: 1, value: form.guests || s.guests || "" })}</div>
+      <div class="pay"><button class="btn block" data-pay="cash">${t("Paid in cash")}</button><button class="btn block" data-pay="card">${t("Paid by card")}</button></div></div>`;
+    // Same arithmetic as compute_totals() on the server, so the cashier sees the final total while typing
+    const sums = () => {
+      const sub = Number(x.subtotal), disc = Math.min(Math.max(0, Number(form.discount || 0)), sub), base = sub - disc, sr = Number(x.service_rate), vr = Number(x.vat_rate), inc = x.prices_include_vat;
+      const service = base * sr / 100, taxed = x.vat_on_service ? base + service : base, vat = inc ? taxed * vr / (100 + vr) : taxed * vr / 100;
+      $("sums").innerHTML = `${l(t("Subtotal"), fmt.money(sub))}${disc ? l(t("Discount"), `− ${fmt.money(disc)}`) : ""}${sr ? l(t("Service {n}%", { n: sr }), fmt.money(service)) : ""}${vr && !inc ? l(t("VAT {n}%", { n: vr }), fmt.money(vat)) : ""}
+        ${l(t("Total"), cash(base + service + (inc ? 0 : vat)), "sum total")}${vr && inc ? l(t("Includes VAT of {n}", { n: fmt.money(vat) }), "", "sub") : ""}`;
+    };
+    sums();
+    $("f-discount").oninput = e => { form.discount = e.target.value; sums(); }; $("f-guests").oninput = e => form.guests = e.target.value;
+    if ($("seen")) $("seen").onclick = () => api(`/api/sessions/${s.id}/clear-bill-request`, { method: "POST" }).then(load);
+    $("detail").querySelectorAll("[data-void]").forEach(b => b.onclick = async () => {
+      const i = s.orders.flatMap(o => o.items).find(z => z.id === +b.dataset.void);
+      if (await ask(t("Cancel {n}?", { n: nameOf(i) }), t("It is taken off the bill and recorded in the activity record."), t("Cancel the item"), { danger: true })) try { await api(`/api/order-items/${i.id}`, { method: "PATCH", body: { status: "cancelled" } }); load(); } catch (e) { toast(e.message, "bad"); }
+    });
+    $("detail").querySelectorAll("[data-pay]").forEach(b => b.onclick = () => busy(b, () => closeBill(s, b.dataset.pay)));
+  }
+  async function closeBill(s, method) {
+    const waiting = s.orders.flatMap(o => o.items).filter(i => ["pending", "preparing", "ready"].includes(i.status)).length;
+    if (waiting && !await ask(t("Close the bill now?"), t("{n} items are not marked as served yet.", { n: waiting }), t("Close it anyway"))) return;
+    const inv = await api(`/api/sessions/${s.id}/close`, { method: "POST", body: { payment_method: method, discount: Number(form.discount || 0), guests: Number(form.guests || s.guests) || null, force: true } });
+    form = { discount: "", guests: "" }; selected = null;
+    toast(t("Receipt {n} closed: {x}", { n: inv.serial, x: cash(inv.total) }), "ok");
+    load(); printReceipt(inv);
+  }
+  async function printReceipt(inv) {
+    const r = inv.restaurant, row = (a, b, c = "") => `<div class="r ${c}"><span>${a}</span><span>${b}</span></div>`;
+    $("print-area").innerHTML = `<h2>${esc(r.name)}</h2>${[r.address, r.phone, r.tax_id ? `${t("Tax registration number")}: ${r.tax_id}` : ""].filter(Boolean).map(x => `<p>${esc(x)}</p>`).join("")}<hr>
+      ${row(t("Receipt {n}", { n: inv.serial ?? inv.id }), t("Table {n}", { n: esc(inv.table_number) }))}${row(fmt.datetime(inv.created_at), esc(inv.cashier_name || ""))}<hr>
+      ${inv.lines.map(l => row(`${l.qty} × ${esc(nameOf(l))}${l.options?.length ? `<br><small>${esc(optsOf(l))}</small>` : ""}`, fmt.money(l.line_total))).join("")}<hr>
+      ${row(t("Subtotal"), fmt.money(inv.subtotal))}${Number(inv.discount) ? row(t("Discount"), "−" + fmt.money(inv.discount)) : ""}${Number(inv.service) ? row(t("Service"), fmt.money(inv.service)) : ""}
+      ${Number(inv.vat) && !r.prices_include_vat ? row(t("VAT {n}%", { n: Number(r.vat_rate) }), fmt.money(inv.vat)) : ""}${row(t("Total"), cash(inv.total, r.currency), "t")}
+      ${Number(inv.vat) && r.prices_include_vat ? row(t("Includes VAT of {n}", { n: fmt.money(inv.vat) }), "") : ""}${row(t("Paid"), t(inv.payment_method === "card" ? "Card" : "Cash"))}
+      ${inv.uuid ? `<img src="/api/public/receipts/${inv.uuid}/qr.png" alt=""><p><small>${t("Scan to check this receipt in the restaurant's system. This is not a Tax Authority e-receipt.")}</small></p>` : ""}<p>${t("Thank you for your visit")}</p>`;
+    const img = $("print-area").querySelector("img");
+    if (img && !img.complete) await new Promise(r => img.onload = img.onerror = r);
+    window.print();
+  }
+  async function loadReceipts() {
+    const list = await api("/api/invoices").catch(e => (toast(e.message, "bad"), []));
+    $("view-done").innerHTML = `<div class="paper"><div class="head"><h2>${t("{n} receipts today", { n: list.length })}</h2><b>${cash(list.reduce((s, i) => s + Number(i.total), 0))}</b></div>
+      ${list.length ? `<div class="tablewrap"><table><tr><th class="n">${t("Number")}</th><th>${t("Time")}</th><th>${t("Table")}</th><th>${t("Payment")}</th><th class="n">${t("Total")}</th><th></th></tr>${list.map(i => `<tr><td class="n">${i.serial ?? i.id}</td><td>${fmt.time(i.created_at)}</td><td>${esc(i.table_number)}</td><td>${t(i.payment_method === "card" ? "Card" : "Cash")}</td><td class="n">${fmt.money(i.total)}</td><td class="n"><button class="btn sm plain" data-p="${i.id}">${t("Print")}</button></td></tr>`).join("")}</table></div>` : ""}</div>`;
+    $("view-done").querySelectorAll("[data-p]").forEach(b => b.onclick = () => busy(b, async () => printReceipt(await api(`/api/invoices/${b.dataset.p}`))));
+  }
+  if (user) startStaff(async () => {
+    staffTopbar("Cashier", [...(user.role === "cashier" ? [] : [["/admin", "Admin"]]), ["/waiter", "Tables"]]);
+    await load();
+    liveFeed((event, d) => {
+      if (event === "table.call") { beep(); toast(d.reason === "bill" ? t("Table {n} wants the bill", { n: d.table_number }) : t("Table {n} is calling", { n: d.table_number }), "warn"); }
+      if (event !== "menu.updated") load();
+    }, setLive);
+    setInterval(load, 60000);
+  });
+  </script>
+</body>
+</html>

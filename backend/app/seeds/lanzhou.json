@@ -1,0 +1,1122 @@
+{
+  "tenant": {
+    "name": "Lanzhou Noodles",
+    "slug": "lanzhou",
+    "currency": "EGP",
+    "timezone": "Africa/Cairo",
+    "vat_rate": 0,
+    "service_rate": 0,
+    "vat_on_service": false,
+    "branding": {
+      "theme": "dark",
+      "primary": "#a3352b",
+      "on_primary": "#ffffff",
+      "accent": "#e7cfa4",
+      "bg": "#26282b",
+      "card": "#303236",
+      "ink": "#f4f2ee",
+      "muted": "#b3afa7",
+      "line": "#43464b",
+      "field": "#383a3f",
+      "soft": "#3c3f44",
+      "selected": "#3d2a28",
+      "chip": "rgba(38,40,43,.6)",
+      "qr_color": "#26282b",
+      "background_url": "/static/brand/lanzhou/items/01.jpg",
+      "hero_overlay": true,
+      "tagline": "Hand-pulled noodles · Neferdidi drinks",
+      "card_title": "#e7cfa4",
+      "heading_color": "#e7cfa4"
+    }
+  },
+  "number_label": "No.",
+  "number_label_ar": "رقم",
+  "image_base": "/static/brand/lanzhou/items/",
+  "users": [
+    {
+      "email": "owner@lanzhou.local",
+      "full_name": "Owner",
+      "role": "owner"
+    },
+    {
+      "email": "cashier@lanzhou.local",
+      "full_name": "Cashier",
+      "role": "cashier"
+    },
+    {
+      "email": "kitchen@lanzhou.local",
+      "full_name": "Kitchen",
+      "role": "kitchen"
+    },
+    {
+      "email": "bar@lanzhou.local",
+      "full_name": "Drinks Bar",
+      "role": "bar"
+    },
+    {
+      "email": "waiter@lanzhou.local",
+      "full_name": "Waiter",
+      "role": "waiter"
+    }
+  ],
+  "tables": [
+    {
+      "number": "1"
+    },
+    {
+      "number": "2"
+    },
+    {
+      "number": "3"
+    },
+    {
+      "number": "4"
+    },
+    {
+      "number": "5"
+    },
+    {
+      "number": "6"
+    },
+    {
+      "number": "7"
+    },
+    {
+      "number": "8"
+    },
+    {
+      "number": "9"
+    },
+    {
+      "number": "10"
+    }
+  ],
+  "size_group": {
+    "name": "Size",
+    "name_ar": "الحجم"
+  },
+  "size_labels": {
+    "S": {
+      "name": "Small",
+      "name_ar": "صغير"
+    },
+    "M": {
+      "name": "Medium",
+      "name_ar": "وسط"
+    },
+    "L": {
+      "name": "Large",
+      "name_ar": "كبير"
+    }
+  },
+  "option_sets": {
+    "sweetness": {
+      "name": "Sweetness",
+      "name_ar": "درجة السكر",
+      "required": true,
+      "multi": false,
+      "choices": [
+        {
+          "name": "Full Sugar",
+          "name_ar": "سكر كامل",
+          "price": 0
+        },
+        {
+          "name": "Half Sugar",
+          "name_ar": "نص سكر",
+          "price": 0
+        }
+      ]
+    },
+    "toppings": {
+      "name": "Toppings",
+      "name_ar": "إضافات",
+      "required": false,
+      "multi": true,
+      "choices": [
+        {
+          "name": "Boba",
+          "name_ar": "بوبا",
+          "price": 20
+        },
+        {
+          "name": "Pistachio Foam",
+          "name_ar": "فوم فستق",
+          "price": 20
+        },
+        {
+          "name": "Cream Foam",
+          "name_ar": "كريم فوم",
+          "price": 20
+        },
+        {
+          "name": "Crystal Jelly Boba",
+          "name_ar": "كريستال جيلي بوبا",
+          "price": 20
+        },
+        {
+          "name": "Sago",
+          "name_ar": "ساجو",
+          "price": 20
+        },
+        {
+          "name": "Pudding",
+          "name_ar": "بودينج",
+          "price": 20
+        }
+      ]
+    },
+    "dumpling_filling": {
+      "name": "Filling",
+      "name_ar": "الحشو",
+      "required": true,
+      "multi": false,
+      "choices": [
+        {
+          "name": "Beef & Carrot",
+          "name_ar": "لحم وجزر",
+          "price": 0
+        },
+        {
+          "name": "Beef & Onion",
+          "name_ar": "لحم وبصل",
+          "price": 0
+        },
+        {
+          "name": "Beef & Potato",
+          "name_ar": "لحم وبطاطس",
+          "price": 0
+        },
+        {
+          "name": "Egg & Chives",
+          "name_ar": "بيض وكرات",
+          "price": 0
+        }
+      ]
+    }
+  },
+  "categories": [
+    {
+      "name": "Staple Food",
+      "name_ar": "النودلز والأطباق الأساسية",
+      "station": "kitchen",
+      "image_url": "/static/brand/lanzhou/items/01.jpg",
+      "items": [
+        {
+          "no": "01",
+          "zh": "中国兰州拉面",
+          "name": "Lanzhou Beef Noodles",
+          "name_ar": "نودلز لانجو باللحم",
+          "price": 210,
+          "image": "01.jpg",
+          "tags": [
+            "chef"
+          ]
+        },
+        {
+          "no": "02",
+          "zh": "干煸炒面",
+          "name": "Stir-fried Noodles",
+          "name_ar": "نودلز سوتيه",
+          "price": 230,
+          "image": "02.jpg",
+          "tags": [
+            "best"
+          ]
+        },
+        {
+          "no": "03",
+          "zh": "牛肉凉面",
+          "name": "Beef Cold Noodles",
+          "name_ar": "نودلز باردة باللحم",
+          "price": 230,
+          "image": "03.jpg"
+        },
+        {
+          "no": "04",
+          "zh": "油泼面",
+          "name": "Oil-splashed Noodles",
+          "name_ar": "نودلز بالزيت الحار",
+          "price": 230,
+          "image": "04.jpg",
+          "tags": [
+            "spicy"
+          ]
+        },
+        {
+          "no": "05",
+          "zh": "孜然牛肉拌面",
+          "name": "Cumin Beef Noodles",
+          "name_ar": "نودلز باللحم والكمون",
+          "price": 230,
+          "image": "05.jpg"
+        },
+        {
+          "no": "06",
+          "zh": "青椒炒肉拌面",
+          "name": "Dry Noodles with Beef & Green Pepper",
+          "name_ar": "نودلز باللحم والفلفل الأخضر",
+          "price": 230,
+          "image": "06.jpg"
+        },
+        {
+          "no": "07",
+          "zh": "过油肉拌面",
+          "name": "Stir-fried Beef Noodles",
+          "name_ar": "نودلز باللحم السوتيه",
+          "price": 260,
+          "image": "07.jpg"
+        },
+        {
+          "no": "08",
+          "zh": "椒麻鸡拌面",
+          "name": "Jiao Ma Ji Noodles",
+          "name_ar": "نودلز بالفراخ (جياو ما جي)",
+          "price": 260,
+          "image": "08.jpg"
+        },
+        {
+          "no": "09",
+          "zh": "土豆牛肉拌面",
+          "name": "Dry Noodles with Beef & Potatoes",
+          "name_ar": "نودلز باللحم والبطاطس",
+          "price": 260,
+          "image": "09.jpg"
+        },
+        {
+          "no": "10",
+          "zh": "碎肉拌面",
+          "name": "Minced Meat Noodles",
+          "name_ar": "نودلز باللحم المفروم",
+          "price": 260,
+          "image": "10.jpg"
+        },
+        {
+          "no": "11",
+          "zh": "饺子",
+          "name": "Hand-made Dumplings",
+          "name_ar": "دامبلنج هاند ميد",
+          "price": 240,
+          "image": "11.jpg",
+          "sets": [
+            "dumpling_filling"
+          ]
+        },
+        {
+          "no": "12",
+          "name": "Sour Soup Dumplings",
+          "name_ar": "دامبلنج في شوربة",
+          "price": 240,
+          "image": "12.jpg"
+        },
+        {
+          "no": "22",
+          "zh": "糖醋里脊",
+          "name": "Sweet & Sour Chicken",
+          "name_ar": "فراخ سويت أند ساور",
+          "price": 299,
+          "image": "22.jpg"
+        },
+        {
+          "no": "23",
+          "zh": "招牌新疆大盘鸡",
+          "name": "Xinjiang Large Plate Chicken",
+          "name_ar": "فراخ شينجيانغ الطبق الكبير",
+          "sizes": {
+            "S": 699,
+            "L": 999
+          },
+          "image": "23.jpg",
+          "tags": [
+            "chef"
+          ]
+        },
+        {
+          "no": "55",
+          "zh": "煎蛋",
+          "name": "Fried Egg",
+          "name_ar": "بيض مقلي",
+          "price": 50,
+          "image": "55.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Rice",
+      "name_ar": "الأرز",
+      "station": "kitchen",
+      "image_url": "/static/brand/lanzhou/items/15.jpg",
+      "items": [
+        {
+          "no": "13",
+          "zh": "西红柿盖浇饭",
+          "name": "Tomato & Egg Rice",
+          "name_ar": "رز بالطماطم والبيض",
+          "price": 230,
+          "image": "13.jpg"
+        },
+        {
+          "no": "14",
+          "zh": "青椒肉丝盖浇饭",
+          "name": "Chili Meat Rice",
+          "name_ar": "رز باللحم والفلفل",
+          "price": 260,
+          "image": "14.jpg"
+        },
+        {
+          "no": "15",
+          "zh": "红烧鸡块盖浇饭",
+          "name": "Braised Chicken Rice",
+          "name_ar": "رز بالفراخ",
+          "price": 260,
+          "image": "15.jpg"
+        },
+        {
+          "no": "16",
+          "zh": "茄子肉末盖浇饭",
+          "name": "Eggplant & Minced Meat Rice",
+          "name_ar": "رز بالباذنجان واللحم المفروم",
+          "price": 230,
+          "image": "16.jpg"
+        },
+        {
+          "no": "17",
+          "zh": "土豆牛肉盖饭",
+          "name": "Beef & Potato Rice",
+          "name_ar": "رز باللحم والبطاطس",
+          "price": 260,
+          "image": "17.jpg"
+        },
+        {
+          "no": "18",
+          "zh": "孜然牛肉盖饭",
+          "name": "Cumin Beef Rice",
+          "name_ar": "رز باللحم والكمون",
+          "price": 260,
+          "image": "18.jpg"
+        },
+        {
+          "no": "19",
+          "zh": "酸菜牛肉炒饭",
+          "name": "Beef Fried Rice",
+          "name_ar": "رز مقلي باللحم",
+          "price": 230
+        },
+        {
+          "no": "20",
+          "zh": "蛋炒饭",
+          "name": "Egg Fried Rice",
+          "name_ar": "رز مقلي بالبيض",
+          "price": 200,
+          "image": "20.jpg"
+        },
+        {
+          "no": "21",
+          "zh": "白米饭",
+          "name": "White Rice",
+          "name_ar": "رز أبيض",
+          "price": 40,
+          "image": "21.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Chicken & Fish",
+      "name_ar": "الفراخ والسمك",
+      "station": "kitchen",
+      "image_url": "/static/brand/lanzhou/items/30.jpg",
+      "items": [
+        {
+          "no": "24",
+          "zh": "特色椒麻鸡",
+          "name": "Sichuan Spicy Numbing Chicken",
+          "name_ar": "فراخ سيتشوان الحارة",
+          "sizes": {
+            "S": 488,
+            "L": 688
+          },
+          "image": "24.jpg",
+          "tags": [
+            "spicy"
+          ]
+        },
+        {
+          "no": "28",
+          "zh": "水煮鱼",
+          "name": "Spicy Boiled Fish",
+          "name_ar": "سمك مسلوق حار",
+          "price": 455,
+          "image": "28.jpg",
+          "tags": [
+            "spicy"
+          ]
+        },
+        {
+          "no": "29",
+          "zh": "爆炒鸡肉",
+          "name": "Stir-fried Chicken",
+          "name_ar": "فراخ سوتيه",
+          "price": 999,
+          "image": "29.jpg"
+        },
+        {
+          "no": "30",
+          "zh": "宫保鸡丁",
+          "name": "Kung Pao Chicken",
+          "name_ar": "فراخ كونج باو",
+          "price": 298,
+          "image": "30.jpg",
+          "tags": [
+            "best"
+          ]
+        },
+        {
+          "no": "31",
+          "zh": "辣子鸡",
+          "name": "Spicy Chicken",
+          "name_ar": "فراخ حارة",
+          "price": 399,
+          "image": "31.jpg",
+          "tags": [
+            "spicy"
+          ]
+        },
+        {
+          "no": "39",
+          "zh": "椒麻鸡",
+          "name": "Sichuan Spicy & Numbing Chicken",
+          "name_ar": "فراخ سيتشوان بالفلفل",
+          "price": 688,
+          "image": "39.jpg",
+          "tags": [
+            "spicy"
+          ]
+        },
+        {
+          "no": "43",
+          "name": "Shredded Chicken",
+          "name_ar": "فراخ شرائح",
+          "price": 398
+        }
+      ]
+    },
+    {
+      "name": "Beef & Lamb",
+      "name_ar": "اللحوم والضاني",
+      "station": "kitchen",
+      "image_url": "/static/brand/lanzhou/items/34.jpg",
+      "items": [
+        {
+          "no": "25",
+          "zh": "青椒炒肉",
+          "name": "Fried Meat with Pepper",
+          "name_ar": "لحم سوتيه بالفلفل",
+          "price": 468,
+          "image": "25.jpg"
+        },
+        {
+          "no": "26",
+          "zh": "水煮牛肉片",
+          "name": "Spicy Boiled Beef",
+          "name_ar": "لحم مسلوق حار",
+          "price": 799,
+          "image": "26.jpg",
+          "tags": [
+            "spicy"
+          ]
+        },
+        {
+          "no": "27",
+          "zh": "孜然洋葱牛肉",
+          "name": "Cumin Onion Beef",
+          "name_ar": "لحم بالبصل والكمون",
+          "price": 468,
+          "image": "27.jpg"
+        },
+        {
+          "no": "34",
+          "zh": "孜然牛肉",
+          "name": "Cumin Beef",
+          "name_ar": "لحم بالكمون",
+          "price": 598,
+          "image": "34.jpg"
+        },
+        {
+          "no": "35",
+          "zh": "孜然羊肉",
+          "name": "Cumin Lamb",
+          "name_ar": "ضاني بالكمون",
+          "price": 638,
+          "image": "35.jpg"
+        },
+        {
+          "no": "36",
+          "zh": "葱爆牛肉",
+          "name": "Stir-fried Beef with Scallion",
+          "name_ar": "لحم سوتيه بالبصل الأخضر",
+          "price": 598,
+          "image": "36.jpg"
+        },
+        {
+          "no": "37",
+          "zh": "葱爆羊肉",
+          "name": "Stir-fried Lamb with Scallion",
+          "name_ar": "ضاني سوتيه بالبصل الأخضر",
+          "price": 638,
+          "image": "37.jpg"
+        },
+        {
+          "no": "38",
+          "zh": "小炒黄牛",
+          "name": "Sliced Yellow Beef Stir-fry",
+          "name_ar": "شرائح لحم سوتيه حارة",
+          "price": 598,
+          "image": "38.jpg"
+        },
+        {
+          "no": "40",
+          "zh": "红烧牛排",
+          "name": "Braised Beef Steak in Brown Sauce",
+          "name_ar": "ستيك لحم بالصوص البني",
+          "price": 988,
+          "image": "40.jpg"
+        },
+        {
+          "no": "41",
+          "zh": "木耳炒牛肉",
+          "name": "Black Fungus Beef",
+          "name_ar": "لحم بالفطر الأسود",
+          "price": 398,
+          "image": "41.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Tofu & Vegetables",
+      "name_ar": "التوفو والخضار",
+      "station": "kitchen",
+      "image_url": "/static/brand/lanzhou/items/42.jpg",
+      "items": [
+        {
+          "no": "32",
+          "zh": "干锅豆腐",
+          "name": "Dry Pot Tofu",
+          "name_ar": "توفو في الحلة الجافة",
+          "price": 288,
+          "image": "32.jpg"
+        },
+        {
+          "no": "33",
+          "zh": "干锅土豆片",
+          "name": "Dry Pot Potato Chips",
+          "name_ar": "شرائح بطاطس في الحلة الجافة",
+          "price": 268,
+          "image": "33.jpg"
+        },
+        {
+          "no": "42",
+          "zh": "麻婆豆腐",
+          "name": "Mapo Tofu",
+          "name_ar": "توفو مابو",
+          "price": 268,
+          "image": "42.jpg",
+          "tags": [
+            "spicy"
+          ]
+        },
+        {
+          "no": "44",
+          "zh": "青椒玉米粒",
+          "name": "Corn with Green Pepper",
+          "name_ar": "ذرة بالفلفل الأخضر",
+          "price": 228,
+          "image": "44.jpg"
+        },
+        {
+          "no": "45",
+          "zh": "西红柿炒鸡蛋",
+          "name": "Tomatoes & Eggs",
+          "name_ar": "طماطم بالبيض",
+          "price": 268,
+          "image": "45.jpg"
+        },
+        {
+          "no": "46",
+          "zh": "酸辣土豆丝",
+          "name": "Hot & Sour Shredded Potato",
+          "name_ar": "بطاطس شرائح حامض وحار",
+          "price": 238,
+          "image": "46.jpg"
+        },
+        {
+          "no": "47",
+          "zh": "时令蔬菜",
+          "name": "Seasonal Vegetables",
+          "name_ar": "خضار الموسم",
+          "price": 218,
+          "image": "47.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Cold Dishes",
+      "name_ar": "الأطباق الباردة",
+      "station": "kitchen",
+      "image_url": "/static/brand/lanzhou/items/48.jpg",
+      "items": [
+        {
+          "no": "48",
+          "zh": "凉拌牛肉",
+          "name": "Cold Beef",
+          "name_ar": "لحم بارد متبل",
+          "price": 599,
+          "image": "48.jpg"
+        },
+        {
+          "no": "49",
+          "zh": "凉拌木耳",
+          "name": "Black Fungus Salad",
+          "name_ar": "سلطة الفطر الأسود",
+          "price": 298,
+          "image": "49.jpg"
+        },
+        {
+          "no": "50",
+          "zh": "凉拌土豆丝",
+          "name": "Shredded Potato Salad",
+          "name_ar": "سلطة بطاطس شرائح",
+          "price": 228,
+          "image": "50.jpg"
+        },
+        {
+          "no": "51",
+          "zh": "凉拌豆腐皮",
+          "name": "Cold Dressed Tofu Skin",
+          "name_ar": "سلطة جلد التوفو",
+          "price": 268,
+          "image": "51.jpg"
+        },
+        {
+          "no": "52",
+          "zh": "凉拌黄瓜",
+          "name": "Cucumber Salad",
+          "name_ar": "سلطة خيار",
+          "price": 228,
+          "image": "52.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Soup",
+      "name_ar": "الشوربة",
+      "station": "kitchen",
+      "image_url": "/static/brand/lanzhou/items/54.jpg",
+      "items": [
+        {
+          "no": "53",
+          "zh": "西湖牛肉羹",
+          "name": "West Lake Beef Soup",
+          "name_ar": "شوربة لحم ويست ليك",
+          "price": 398,
+          "image": "53.jpg"
+        },
+        {
+          "no": "54",
+          "zh": "西红柿鸡蛋汤",
+          "name": "Tomato & Egg Soup",
+          "name_ar": "شوربة طماطم وبيض",
+          "price": 298,
+          "image": "54.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Neferdidi · Lemon",
+      "name_ar": "نفرديدي · ليمون",
+      "station": "bar",
+      "image_url": "/static/brand/lanzhou/drinks-fruit.jpg",
+      "note": "Choose your sweetness · add toppings for 20 EGP each",
+      "note_ar": "اختار درجة السكر · الإضافات بـ 20 جنيه",
+      "items": [
+        {
+          "name": "Fresh Lemon Tea",
+          "name_ar": "شاي ليمون فريش",
+          "price": 120,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Green Tea with Green Grape & Lemon",
+          "name_ar": "شاي أخضر بالعنب الأخضر والليمون الفريش",
+          "price": 140,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Oolong Tea with Peach & Lemon",
+          "name_ar": "شاي أولونج بالخوخ والليمون الفريش",
+          "price": 140,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Neferdidi · Fruit Series",
+      "name_ar": "نفرديدي · فواكه",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Passion Fruit & Mango Tea",
+          "name_ar": "شاي باشن فروت ومانجو",
+          "price": 140,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Strawberry & Fresh Orange Tea",
+          "name_ar": "شاي فراولة وبرتقال فريش",
+          "price": 150,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Fresh Peach Tea",
+          "name_ar": "شاي خوخ فريش",
+          "price": 150,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Grapefruit Mix Granita",
+          "name_ar": "جرانيتا جريب فروت ميكس",
+          "price": 170,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Fresh Green Grape Granita",
+          "name_ar": "جرانيتا عنب أخضر فريش",
+          "price": 170,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Mango with Coconut Milk",
+          "name_ar": "مانجو بحليب جوز الهند",
+          "price": 170,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Neferdidi · Slush",
+      "name_ar": "نفرديدي · سلاش",
+      "station": "bar",
+      "image_url": "/static/brand/lanzhou/drinks-cream.jpg",
+      "items": [
+        {
+          "name": "Grape Smoothie with Cream",
+          "name_ar": "سموزي عنب بالكريمة",
+          "price": 160,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Strawberry Smoothie with Cream",
+          "name_ar": "سموزي فراولة بالكريمة",
+          "price": 160,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Coffee Frappé",
+          "name_ar": "فرابيه القهوة",
+          "price": 160,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Honey Melon Smoothie",
+          "name_ar": "سموزي شمام بالعسل",
+          "price": 160,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Lemon Smoothie",
+          "name_ar": "سموزي ليمون",
+          "price": 160,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Neferdidi · Cream Boba",
+      "name_ar": "نفرديدي · كريم بوبا",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Strawberry Milkshake",
+          "name_ar": "ميلك شيك فراولة",
+          "price": 150,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Mango Cream Boba",
+          "name_ar": "بوبا المانجو بالكريمة",
+          "price": 160,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Peach Cream Boba",
+          "name_ar": "بوبا الخوخ بالكريمة",
+          "price": 160,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Grape Cream Boba",
+          "name_ar": "بوبا عنب بالكريمة",
+          "price": 160,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Green Grape Cream Boba",
+          "name_ar": "بوبا العنب الأخضر بالكريمة",
+          "price": 160,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Neferdidi · Pistachio Series",
+      "name_ar": "نفرديدي · الفستق",
+      "station": "bar",
+      "image_url": "/static/brand/lanzhou/drinks-pistachio.jpg",
+      "items": [
+        {
+          "name": "Pistachio Cream Coffee",
+          "name_ar": "قهوة بكريمة الفستق",
+          "price": 120,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Pistachio Cocoa",
+          "name_ar": "كاكاو بالفستق",
+          "price": 160,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Pistachio Strawberry",
+          "name_ar": "فراولة بالفستق",
+          "sizes": {
+            "M": 150,
+            "L": 170
+          },
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Jasmine Tea with Pistachio Cream",
+          "name_ar": "شاي الياسمين بكريمة الفستق",
+          "price": 130,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Peach Tea with Pistachio Cream",
+          "name_ar": "شاي خوخ بكريمة الفستق",
+          "price": 130,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Pistachio Spanish Latte",
+          "name_ar": "لاتيه إسباني بالفستق",
+          "price": 170,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Pistachio Mango",
+          "name_ar": "مانجو بالفستق",
+          "price": 170,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Neferdidi · Boba Tea",
+      "name_ar": "نفرديدي · بوبا تي",
+      "station": "bar",
+      "image_url": "/static/brand/lanzhou/drinks-boba.jpg",
+      "items": [
+        {
+          "name": "Cream Coffee",
+          "name_ar": "قهوة بكريمة",
+          "price": 120,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Boba & Pudding Milk Tea",
+          "name_ar": "شاي حليب بالبوبا والبودينج",
+          "sizes": {
+            "M": 140,
+            "L": 160
+          },
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Hot Brown Sugar Boba Milk Tea",
+          "name_ar": "شاي حليب براون شوجر والبوبا ساخن",
+          "sizes": {
+            "M": 120,
+            "L": 140
+          },
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Jasmine Boba Milk Tea",
+          "name_ar": "شاي حليب بالياسمين والبوبا",
+          "price": 140,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Peach Boba Milk Tea",
+          "name_ar": "شاي حليب بالخوخ والبوبا",
+          "price": 140,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Neferdidi · Tea & Coffee",
+      "name_ar": "نفرديدي · شاي وقهوة",
+      "station": "bar",
+      "items": [
+        {
+          "name": "Black Tea with Lemon",
+          "name_ar": "شاي أسود بالليمون",
+          "price": 120,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Black Tea with Orange",
+          "name_ar": "شاي أسود بالبرتقال",
+          "price": 130,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ]
+        },
+        {
+          "name": "Iced Cocoa with Cream",
+          "name_ar": "كاكاو بالكريمة مثلج",
+          "price": 160,
+          "sets": [
+            "sweetness",
+            "toppings"
+          ],
+          "tags": [
+            "chef"
+          ]
+        },
+        {
+          "name": "Iced Spanish Latte",
+          "name_ar": "لاتيه إسباني مثلج",
+          "sizes": {
+            "M": 120,
+            "L": 150
+          },
+          "sets": [
+            "sweetness",
+            "toppings"
+          ],
+          "tags": [
+            "chef"
+          ]
+        }
+      ]
+    }
+  ]
+}

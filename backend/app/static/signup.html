@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Create an account</title>
+  <link rel="manifest" href="/static/manifest.webmanifest"><meta name="theme-color" content="#1a2150">
+  <link rel="icon" href="/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/static/css/fonts.css"><link rel="stylesheet" href="/static/css/app.css">
+  <style>
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); min-height: 100vh; }
+    .show { background: var(--ink); color: #fff; padding: clamp(24px, 5vw, 64px); display: flex; flex-direction: column; gap: 34px; justify-content: center; overflow: hidden; }
+    .show h1 { font-size: clamp(27px, 3.4vw, 46px); font-weight: 800; line-height: 1.25; max-width: 15em; }
+    .scene { display: flex; align-items: center; gap: 22px; }
+    .sheet { background: #fff; color: #222; padding: 18px 18px 22px; width: 210px; transform: rotate(-3deg); font-size: 12px; box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+    .sheet b { display: block; text-align: center; font-size: 14px; margin-bottom: 8px; }
+    .sheet div { display: flex; align-items: baseline; gap: 5px; padding: 4px 0; } .sheet i { flex: 1; border-bottom: 1.5px dotted #999; }
+    .phone { width: 220px; border: 7px solid #000; border-radius: 26px; background: #fbf7ee; color: #23301f; overflow: hidden; box-shadow: 0 14px 30px rgba(0,0,0,.35); font-size: 12px; }
+    .phone header { background: #1f6b45; color: #fff; text-align: center; padding: 16px 8px 12px; font-weight: 700; font-size: 14px; }
+    .phone .it { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #e8e0cd; } .phone .it span { flex: 1; font-weight: 600; }
+    .phone .it u { text-decoration: none; background: #1f6b45; color: #fff; width: 20px; height: 20px; line-height: 19px; border-radius: 50%; text-align: center; }
+    .scene svg { width: 44px; flex: none; } html[dir=rtl] .scene svg { transform: scaleX(-1); }
+    .form { background: var(--paper); padding: clamp(22px, 4vw, 44px); display: grid; align-content: center; }
+    .top { display: flex; justify-content: space-between; margin-bottom: 18px; }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } .show { gap: 22px; padding: 26px 20px 30px; } .scene { gap: 12px; } .sheet { width: 150px; font-size: 10.5px; padding: 12px; } .phone { width: 158px; font-size: 10.5px; border-width: 5px; } .phone .it { padding: 7px 8px; } .scene svg { width: 28px; } .form { align-content: start; } }
+  </style>
+</head>
+<body data-title="Create an account">
+  <div class="split">
+    <section class="show">
+      <h1 data-t="Photograph your paper menu. Guests order from their table."></h1>
+      <div class="scene" aria-hidden="true">
+        <div class="sheet"><b data-t="Menu"></b><div><span data-t="Koshary"></span><i></i>60</div><div><span data-t="Hawawshi"></span><i></i>85</div><div><span data-t="Mint tea"></span><i></i>25</div><div><span data-t="Sahlab"></span><i></i>45</div></div>
+        <svg viewBox="0 0 44 20" fill="none" stroke="#ffdf70" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h38M32 2l8 8-8 8"/></svg>
+        <div class="phone"><header data-t="Table 4"></header><div class="it"><span data-t="Koshary"></span>60<u>+</u></div><div class="it"><span data-t="Hawawshi"></span>85<u>+</u></div><div class="it"><span data-t="Mint tea"></span>25<u>+</u></div><div class="it" style="border:0"><span data-t="Sahlab"></span>45<u>+</u></div></div>
+      </div>
+    </section>
+    <main class="form">
+      <div class="top"><a href="/login" data-t="I already have an account"></a><button class="link" id="lang"></button></div>
+      <h2 style="font-size:24px;margin-bottom:16px" data-t="Create your restaurant's account"></h2>
+      <form id="f"></form>
+      <div id="closed" class="note yellow" hidden data-t="Sign-up is closed. Contact the platform admin."></div>
+    </main>
+  </div>
+  <script src="/static/js/common.js"></script><script src="/static/js/staff.js"></script>
+  <script>
+    startStaff(async () => {
+      const lang = document.getElementById("lang"); lang.textContent = LANG === "ar" ? "English" : t("_arabic"); lang.onclick = switchLang;
+      const form = document.getElementById("f");
+      const fields = [
+        { name: "restaurant_name", label: t("Restaurant or café name"), required: true, max: 120, auto: "organization" },
+        { name: "owner_name", label: t("Your name"), required: true, max: 120, auto: "name" },
+        { name: "email", label: t("Email"), type: "email", required: true, ltr: true, auto: "email" },
+        { name: "password", label: t("Password"), type: "password", required: true, ltr: true, auto: "new-password", hint: t("At least 8 characters") },
+        { name: "phone", label: t("Phone"), type: "tel", ltr: true, auto: "tel" },
+        { name: "tables", label: t("Number of tables"), type: "number", value: 10, min: 1, step: 1 },
+        { name: "tax_id", label: t("Tax registration number (optional)"), ltr: true, hint: t("You can add it later") },
+      ];
+      form.innerHTML = fields.slice(0, 4).map(fieldHtml).join("") + `<div class="cols">${fields.slice(4, 6).map(fieldHtml).join("")}</div>` + fieldHtml(fields[6]) +
+        `<label class="check"><input type="checkbox" name="share" required><span>${t("I agree that tax inspectors on this platform can see my restaurant's sales figures: receipts, VAT, guest numbers, consumption, expenses and profit.")}</span></label>
+         <button class="btn block">${t("Create the account")}</button>`;
+      form.onsubmit = e => {
+        e.preventDefault();
+        busy(form.querySelector("button"), async () => {
+          const body = { ...readForm(form, fields), share_with_tax: form.share.checked };
+          const r = await api("/api/auth/signup", { method: "POST", auth: false, body });
+          Auth.save(r.access_token, r.user);
+          location.href = "/admin#ai";
+        });
+      };
+      const s = await api("/api/auth/signup-status", { auth: false });
+      form.hidden = !s.allowed; document.getElementById("closed").hidden = s.allowed;
+    });
+  </script>
+</body>
+</html>

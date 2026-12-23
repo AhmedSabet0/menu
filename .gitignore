@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.db
+.pytest_cache/
+.venv/
+
+# Staff passwords and table tokens of real restaurants
+backend/app/seeds/private/
+qr-cards*.pdf
+
+# Database dumps and uploaded pictures
+backups/
+uploads/
+*.sql
+*.sql.gz
+*.dump

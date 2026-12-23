@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+  <title>Receipt</title>
+  <link rel="stylesheet" href="/static/css/fonts.css"><link rel="stylesheet" href="/static/css/app.css">
+  <style>body { padding: 22px 14px 40px; } .box { max-width: 440px; margin: 0 auto; } .bill > .center img { max-height: 70px; max-width: 200px; margin-bottom: 8px; }</style>
+</head>
+<body data-title="Receipt">
+  <main class="box"><p class="end" style="max-width:none"><button class="link" id="lang"></button></p><div id="v"></div></main>
+  <script src="/static/js/common.js"></script><script src="/static/js/staff.js"></script>
+  <script>
+  startStaff(async () => {
+    const lb = document.getElementById("lang"); lb.textContent = LANG === "ar" ? "English" : t("_arabic"); lb.onclick = switchLang;
+    const v = document.getElementById("v"), l = (a, b, c = "") => `<div class="l ${c}"><span>${a}</span><span>${b}</span></div>`;
+    let r; try { r = await api(`/api/public/receipts/${encodeURIComponent(location.pathname.split("/").pop())}`, { auth: false }); }
+    catch (e) { v.innerHTML = `<div class="paper empty"><h2>${esc(e.message)}</h2><p style="margin-inline:auto">${t("No restaurant on this system issued this receipt.")}</p></div>`; return; }
+    const m = x => fmt.money(x);
+    v.innerHTML = `<div class="note ${r.intact ? "green" : "pink"}" style="margin-bottom:12px">${r.intact ? t("This receipt is recorded in the system and has not changed since it was issued.") : t("Warning: this receipt was changed after it was issued.")}</div>
+      <div class="bill"><div class="center">${r.restaurant.logo_url ? `<img src="${esc(r.restaurant.logo_url)}" alt="">` : ""}<h2>${esc(r.restaurant.name)}</h2>${r.restaurant.tax_id ? `<p class="small muted" style="margin:0 auto">${t("Tax registration number")}: ${esc(r.restaurant.tax_id)}</p>` : ""}</div>
+      ${l(t("Receipt {n}", { n: r.serial }), t("Table {n}", { n: esc(r.table_number) }))}${l(fmt.datetime(r.created_at), "", "sub")}
+      ${r.lines.map(i => l(`${i.qty} × ${esc(nameOf(i))}${i.options.length ? `<div class="small muted">${esc(optsOf(i))}</div>` : ""}`, m(i.line_total))).join("")}
+      ${l(t("Subtotal"), m(r.subtotal), "sum")}${Number(r.discount) ? l(t("Discount"), "− " + m(r.discount)) : ""}${Number(r.service) ? l(t("Service"), m(r.service)) : ""}${Number(r.vat) && !r.prices_include_vat ? l(t("VAT"), m(r.vat)) : ""}
+      ${l(t("Total"), cash(r.total, r.restaurant.currency), "sum total")}${Number(r.vat) && r.prices_include_vat ? l(t("Includes VAT of {n}", { n: m(r.vat) }), "", "sub") : ""}</div>
+      <p class="small muted" style="margin-top:14px">${t("This page confirms what the restaurant's ordering system recorded. It is not an e-receipt from the Egyptian Tax Authority.")}</p>`;
+  });
+  </script>
+</body>
+</html>

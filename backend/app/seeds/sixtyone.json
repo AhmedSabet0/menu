@@ -1,0 +1,845 @@
+{
+  "tenant": {
+    "name": "Sixty One",
+    "slug": "sixtyone",
+    "currency": "EGP",
+    "timezone": "Africa/Cairo",
+    "vat_rate": 14,
+    "service_rate": 0,
+    "vat_on_service": false,
+    "branding": {
+      "theme": "dark",
+      "primary": "#c9a55c",
+      "on_primary": "#151310",
+      "accent": "#d8b86e",
+      "bg": "#121212",
+      "card": "#1b1b1b",
+      "ink": "#f3efe6",
+      "muted": "#9c978d",
+      "line": "#2b2b2b",
+      "field": "#222222",
+      "soft": "#2a2a2a",
+      "selected": "#2a2419",
+      "chip": "rgba(18,18,18,.55)",
+      "qr_color": "#151310",
+      "heading_font": "Kaushan Script",
+      "background_url": "/static/brand/sixtyone/appetizers.jpg",
+      "hero_overlay": true,
+      "tagline": "Broast · Burgers · Pizza · Grills",
+      "price_note": "14% VAT is added to all prices",
+      "price_note_ar": "يضاف 14% ضريبة القيمة المضافة"
+    },
+    "prices_include_vat": false
+  },
+  "users": [
+    {
+      "email": "owner@sixtyone.local",
+      "full_name": "Owner",
+      "role": "owner"
+    },
+    {
+      "email": "cashier@sixtyone.local",
+      "full_name": "Cashier",
+      "role": "cashier"
+    },
+    {
+      "email": "kitchen@sixtyone.local",
+      "full_name": "Kitchen",
+      "role": "kitchen"
+    },
+    {
+      "email": "waiter@sixtyone.local",
+      "full_name": "Waiter",
+      "role": "waiter"
+    }
+  ],
+  "tables": [
+    {
+      "number": "1"
+    },
+    {
+      "number": "2"
+    },
+    {
+      "number": "3"
+    },
+    {
+      "number": "4"
+    },
+    {
+      "number": "5"
+    },
+    {
+      "number": "6"
+    },
+    {
+      "number": "7"
+    },
+    {
+      "number": "8"
+    },
+    {
+      "number": "9"
+    },
+    {
+      "number": "10"
+    }
+  ],
+  "option_sets": {
+    "sides": {
+      "name": "Sides",
+      "name_ar": "الأطباق الجانبية",
+      "required": true,
+      "multi": true,
+      "min": 2,
+      "max": 2,
+      "choices": [
+        {
+          "name": "Rice",
+          "name_ar": "أرز",
+          "price": 0
+        },
+        {
+          "name": "White Sauce Pasta",
+          "name_ar": "باستا وايت صوص",
+          "price": 0
+        },
+        {
+          "name": "Red Sauce Pasta",
+          "name_ar": "باستا ريد صوص",
+          "price": 0
+        },
+        {
+          "name": "Sautéed Vegetables",
+          "name_ar": "خضار سوتيه",
+          "price": 0
+        },
+        {
+          "name": "Mashed Potato",
+          "name_ar": "بطاطس بيوريه",
+          "price": 0
+        },
+        {
+          "name": "Fries",
+          "name_ar": "فرايز",
+          "price": 0
+        }
+      ]
+    },
+    "rizo_sauce": {
+      "name": "Sauce",
+      "name_ar": "الصوص",
+      "required": true,
+      "multi": false,
+      "choices": [
+        {
+          "name": "Regular",
+          "name_ar": "عادي",
+          "price": 0
+        },
+        {
+          "name": "Spicy",
+          "name_ar": "حار",
+          "price": 0
+        }
+      ]
+    }
+  },
+  "categories": [
+    {
+      "name": "Sixty Strips Meal",
+      "name_ar": "وجبات الستربس",
+      "station": "kitchen",
+      "image_url": "/static/brand/sixtyone/strips.jpg",
+      "items": [
+        {
+          "name": "Dinner Box Strips",
+          "name_ar": "دينر بوكس ستربس",
+          "price": 169.99,
+          "description": "5 chicken strips in our signature Sixty One mix, with cheese sauce, fries, bread & coleslaw",
+          "description_ar": "5 قطع دجاج تشيكن ستربس بخلطة سيكستي وان المميزة تقدم مع تشيز صوص وفرايز و خبز و كول سلو"
+        },
+        {
+          "name": "Family Box Strips",
+          "name_ar": "فاميلي بوكس ستربس",
+          "price": 309.99,
+          "description": "9 chicken strips in our signature Sixty One mix, with cheese sauce, fries, bread & coleslaw",
+          "description_ar": "9 قطع دجاج تشيكن ستربس بخلطة سيكستي وان المميزة تقدم مع تشيز صوص وفرايز و خبز و كول سلو"
+        },
+        {
+          "name": "Economy Box Strips",
+          "name_ar": "إيكونومي بوكس ستربس",
+          "price": 459.99,
+          "description": "15 chicken strips in our signature Sixty One mix, with cheese sauce, fries, bread & coleslaw",
+          "description_ar": "15 قطع دجاج تشيكن ستربس بخلطة سيكستي وان المميزة تقدم مع تشيز صوص وفرايز و خبز و كول سلو"
+        },
+        {
+          "name": "Party Box Strips",
+          "name_ar": "بارتي بوكس ستربس",
+          "price": 759.99,
+          "description": "25 chicken strips in our signature Sixty One mix, with cheese sauce, fries, bread & coleslaw",
+          "description_ar": "25 قطع دجاج تشيكن ستربس بخلطة سيكستي وان المميزة تقدم مع تشيز صوص وفرايز و خبز و كول سلو"
+        }
+      ]
+    },
+    {
+      "name": "Sixty Mix Meals",
+      "name_ar": "وجبات الميكس",
+      "station": "kitchen",
+      "items": [
+        {
+          "name": "Sixty Box Meal",
+          "name_ar": "سيكستي بوكس ميل",
+          "price": 159.99,
+          "description": "2 pieces of broast + 2 chicken strips, with cheese sauce, fries, bread & coleslaw",
+          "description_ar": "2 قطعة دجاج بروست بخلطة سيكستي وان المميزة مع 2 قطعة دجاج ستربس تقدم مع تشيز صوص وفرايز وخبز وكول سلو"
+        },
+        {
+          "name": "Sixty Happy Meal",
+          "name_ar": "سيكستي هابي ميل",
+          "price": 159.99,
+          "description": "2 pieces of broast + Rizo chicken, with chili sauce, bread & coleslaw",
+          "description_ar": "2 قطعة دجاج بروست بخلطة سيكستي وان المميزة مع ريزو تشيكن تقدم مع تشيلي صوص و خبز وكول سلو"
+        },
+        {
+          "name": "Sixty Mix Meal",
+          "name_ar": "سيكستي ميكس ميل",
+          "price": 429.99,
+          "description": "6 pieces of broast + 6 chicken strips, with fries, bread & coleslaw",
+          "description_ar": "6 قطعة دجاج بروست بخلطة سيكستي وان المميزة مع 6 قطعة دجاج ستربس تقدم مع فرايز وخبز وكول سلو"
+        }
+      ]
+    },
+    {
+      "name": "Chicken Broast Meals",
+      "name_ar": "وجبات البروست",
+      "station": "kitchen",
+      "image_url": "/static/brand/sixtyone/broast.jpg",
+      "items": [
+        {
+          "name": "Snack Box Broast",
+          "name_ar": "سناك بوكس بروست",
+          "price": 89.99,
+          "description": "2 pieces of broast in our signature mix, with fries, bread & coleslaw",
+          "description_ar": "2 قطعة دجاج بروست بخلطة سيكستي وان المميزة تقدم مع فرايز و خبز و كول سلو"
+        },
+        {
+          "name": "Dinner Box Broast",
+          "name_ar": "دينر بوكس بروست",
+          "price": 134.99,
+          "description": "3 pieces of broast in our signature mix, with fries, bread & coleslaw",
+          "description_ar": "3 قطعة دجاج بروست بخلطة سيكستي وان المميزة تقدم مع فرايز و خبز و كول سلو"
+        },
+        {
+          "name": "Family Box Broast",
+          "name_ar": "فاميلي بوكس بروست",
+          "price": 399.99,
+          "description": "9 pieces of broast in our signature mix, with fries, bread & coleslaw",
+          "description_ar": "9 قطعة دجاج بروست بخلطة سيكستي وان المميزة تقدم مع فرايز و خبز و كول سلو"
+        },
+        {
+          "name": "Economy Box Broast",
+          "name_ar": "إيكونومي بوكس بروست",
+          "price": 534.99,
+          "description": "12 pieces of broast in our signature mix, with fries, bread & coleslaw",
+          "description_ar": "12 قطعة دجاج بروست بخلطة سيكستي وان المميزة تقدم مع فرايز و خبز و كول سلو"
+        },
+        {
+          "name": "Party Box Broast",
+          "name_ar": "بارتي بوكس بروست",
+          "price": 664.99,
+          "description": "15 pieces of broast in our signature mix, with fries, bread & coleslaw",
+          "description_ar": "15 قطعة دجاج بروست بخلطة سيكستي وان المميزة تقدم مع فرايز و خبز و كول سلو"
+        },
+        {
+          "name": "Festival Box Broast",
+          "name_ar": "فيستيفال بوكس بروست",
+          "price": 799.99,
+          "description": "18 pieces of broast in our signature mix, with fries, bread & coleslaw",
+          "description_ar": "18 قطعة دجاج بروست بخلطة سيكستي وان المميزة تقدم مع فرايز و خبز و كول سلو"
+        }
+      ]
+    },
+    {
+      "name": "Rizo",
+      "name_ar": "ريزو",
+      "station": "kitchen",
+      "items": [
+        {
+          "name": "Rizo Chicken",
+          "name_ar": "ريزو تشيكن",
+          "price": 59.99,
+          "sets": [
+            "rizo_sauce"
+          ],
+          "description": "Seasoned rice with crispy chicken pieces, regular or spicy sauce",
+          "description_ar": "طبق الريزو بتتبيلة سيكستي وان الرائعة مع قطع الدجاج الكرسبي اللذيذة مع الصوص العادي أو الحار"
+        },
+        {
+          "name": "Rizo Shrimp",
+          "name_ar": "ريزو شريمب",
+          "price": 89.99,
+          "sets": [
+            "rizo_sauce"
+          ],
+          "description": "Seasoned rice with crispy shrimp, regular or spicy sauce",
+          "description_ar": "طبق الريزو بتتبيلة سيكستي وان الرائعة مع قطع الجمبري الكرسبي اللذيذة مع الصوص العادي أو الحار"
+        }
+      ]
+    },
+    {
+      "name": "Chicken Sandwich",
+      "name_ar": "ساندوتشات الفراخ",
+      "station": "kitchen",
+      "image_url": "/static/brand/sixtyone/chicken-sandwich.jpg",
+      "note": "All sandwiches are served with seasoned fries & coleslaw",
+      "note_ar": "جميع السندوتشات تقدم مع فرايز بتتبيلة سيكستي وان المميزة وسلطة كول سلو",
+      "items": [
+        {
+          "name": "Chicken Firom",
+          "name_ar": "تشيكن فيروم",
+          "price": 119.99,
+          "description": "Tortilla with chicken strips, mixed cheese & mayonnaise",
+          "description_ar": "عيش التورتيلا مع تشيكن ستربس و ميكس تشيز ومايونيز"
+        },
+        {
+          "name": "Jamaica Chicken",
+          "name_ar": "جامايكا تشيكن",
+          "price": 139.99,
+          "tags": [
+            "best"
+          ],
+          "description": "Crunchy chicken with beef bacon & cheese sauce",
+          "description_ar": "إختيار رائع من ساندوتش سيكستي وان المميز كرانشي تشيكن و بيف بيكون و تشيز صوص"
+        },
+        {
+          "name": "Chicken Tower",
+          "name_ar": "تشيكن تاور",
+          "price": 139.99,
+          "description": "Crunchy chicken, smoked turkey, cheddar, lettuce & pickles with ranch sauce",
+          "description_ar": "كرانشي تشيكن مع سموكد تركي والجبن الشيدر و خس وخيار مخلل مع صوص رانش"
+        },
+        {
+          "name": "Super Hero",
+          "name_ar": "سوبر هيرو",
+          "price": 179.99,
+          "tags": [
+            "premium"
+          ],
+          "description": "Crunchy chicken, smoked turkey & beef bacon drenched in our signature sauces, with seasoned nachos",
+          "description_ar": "كرانشي تشيكن مع أسموكد تركي و البيف بيكون الغارق في صوصات سيكستي وان المميزة مع ناتشوز بتتبيلة ذات نكهات رائعة"
+        },
+        {
+          "name": "Chicken Cordon Blue",
+          "name_ar": "تشيكن كوردن بلو",
+          "price": 139.99,
+          "description": "Seasoned fried chicken breast with beef bacon, mixed cheese, lettuce & mayonnaise",
+          "description_ar": "صدور الدجاج المتبلة و المقلية مع البيف بيكون و الميكس تشيز والخس والمايونيز"
+        },
+        {
+          "name": "Chicken Buffalo",
+          "name_ar": "تشيكن بافلو",
+          "price": 139.99,
+          "tags": [
+            "spicy"
+          ],
+          "description": "Crunchy chicken coated in buffalo sauce with cheddar & lettuce",
+          "description_ar": "كرانشي تشيكن المغطى بصوص البافلو الشهي مع الجبن الشيدر و الخس"
+        },
+        {
+          "name": "Grilles Tyer",
+          "name_ar": "جريلز تاير",
+          "price": 139.99,
+          "description": "Grilled chicken in our signature mix with smoked turkey, cheddar & lettuce",
+          "description_ar": "جريلد تشيكن بخلطة سيكستي وان المميزة مع سموكد تركي و الجبن الشيدر و الخس"
+        },
+        {
+          "name": "Matafi Chicken",
+          "name_ar": "مطافي تشيكن",
+          "price": 129.99,
+          "tags": [
+            "new"
+          ],
+          "description": "Crunchy chicken with American cheese, beef bacon & lettuce",
+          "description_ar": "كرانشي تشيكن مع قطع الجبن الأمريكان والبيف بيكون و خس"
+        }
+      ]
+    },
+    {
+      "name": "Burger Sandwich",
+      "name_ar": "ساندوتشات البرجر",
+      "station": "kitchen",
+      "image_url": "/static/brand/sixtyone/burger.jpg",
+      "note": "All sandwiches are served with seasoned fries & coleslaw",
+      "note_ar": "جميع السندوتشات تقدم مع فرايز بتتبيلة سيكستي وان المميزة وسلطة كول سلو",
+      "items": [
+        {
+          "name": "Classic Burger",
+          "name_ar": "كلاسيك برجر",
+          "price": 119.99,
+          "description": "Burger in our signature seasoning with lettuce, onion & mayonnaise",
+          "description_ar": "برجر بتتبيلة سيكستي وان المميزة مع الخس و البصل و المايونيز"
+        },
+        {
+          "name": "Prime One Sixty",
+          "name_ar": "برايم وان سيكستي",
+          "price": 159.99,
+          "tags": [
+            "chef"
+          ],
+          "description": "Layers of burger with beef bacon, topped with chili beef & jalapeño, served with melted cheese",
+          "description_ar": "ساندوتش سيكستي وان الشهي من طبقات البرجر مع البيف بيكون والمغطى بتشيلي بيف و الهالبينو ويقدم مع الجبنة السايحة"
+        },
+        {
+          "name": "B.B.Q Burger",
+          "name_ar": "باربيكيو برجر",
+          "price": 139.99,
+          "description": "Burger with grilled onion, BBQ sauce, beef bacon & cheddar",
+          "description_ar": "برجر مع البصل المشوي و الباربيكيو والبيف بيكون و الجبن الشيدر"
+        },
+        {
+          "name": "Hum Holly",
+          "name_ar": "هام هولي",
+          "price": 139.99,
+          "description": "Tortilla stuffed with burger, mozzarella, beef bacon, salami, mushroom, caramelized onion & mayo",
+          "description_ar": "تورتيلا محشو برجر مع جبنة موتزريلا وبيف بيكون مع سلامي ومشروم و بصل كارملايزد و مايونيز"
+        },
+        {
+          "name": "Burger Wave",
+          "name_ar": "برجر ويف",
+          "price": 149.99,
+          "tags": [
+            "try"
+          ],
+          "description": "Burger with fried chicken, caramelized onion, mushroom, beef bacon & cheese sauce",
+          "description_ar": "برجر مع فرايد تشيكن والبصل الكراميلايزد والمشروم والبيف بيكون و التشيز صوص"
+        },
+        {
+          "name": "Rang Burger",
+          "name_ar": "رانج برجر",
+          "price": 139.99,
+          "description": "Burger with mushroom, beef bacon, cheddar, jalapeño, crispy onion rings & ranch sauce",
+          "description_ar": "برجر مع مشروم وبيف بيكون وجبن الشيدر وهالبينو مع حلقات البصل المقرمشة وصوص الرانش"
+        },
+        {
+          "name": "Creamy Mushroom Burger",
+          "name_ar": "كريمي مشروم برجر",
+          "price": 139.99,
+          "tags": [
+            "new"
+          ],
+          "description": "Burger with our mushroom sauce & caramelized onion",
+          "description_ar": "برجر مع صوص المشروم الرائع و بصل كارملايزد"
+        },
+        {
+          "name": "So Classic Burger",
+          "name_ar": "سو كلاسيك برجر",
+          "price": 139.99,
+          "tags": [
+            "new"
+          ],
+          "description": "Cheese-stuffed burger with lettuce, pickles, onion & mayonnaise",
+          "description_ar": "تجربة مثيرة لساندوتش سيكستي وان الجديد برجر محشو جبن مع خس و خيار مخلل و بصل و مايونيز"
+        }
+      ]
+    },
+    {
+      "name": "Pizza",
+      "name_ar": "البيتزا",
+      "station": "kitchen",
+      "image_url": "/static/brand/sixtyone/pizza.jpg",
+      "items": [
+        {
+          "name": "Chicken BBQ",
+          "name_ar": "تشيكن باربيكيو",
+          "price": 139.99,
+          "description": "Chicken breast, mozzarella, green pepper, onion & BBQ sauce",
+          "description_ar": "صدور دجاج - موتزريلا - فلفل أخضر - بصل مع صوص الباربيكيو"
+        },
+        {
+          "name": "Chicken Ranch",
+          "name_ar": "تشيكن رانش",
+          "price": 139.99,
+          "description": "Chicken breast, mozzarella, green pepper, onion & ranch sauce",
+          "description_ar": "صدور دجاج - موتزريلا - فلفل أخضر - بصل مع صوص الرانش"
+        },
+        {
+          "name": "Crunchy Chicken",
+          "name_ar": "كرانشي تشيكن",
+          "price": 159.99,
+          "tags": [
+            "new"
+          ],
+          "description": "Crunchy chicken, mozzarella, green pepper & pizza sauce, served with cheese sauce",
+          "description_ar": "دجاج كرانشي - موتزريلا - فلفل أخضر مع صوص البيتزا يقدم مع تشيز صوص"
+        },
+        {
+          "name": "Pepperoni",
+          "name_ar": "بيبروني",
+          "price": 129.99,
+          "description": "Pepperoni, mozzarella, green pepper & our pizza sauce",
+          "description_ar": "بيبروني - موتزريلا - فلفل أخضر مع صوص البيتزا المميز"
+        },
+        {
+          "name": "Sixty One Supreme",
+          "name_ar": "سيكستي وان سوبريم",
+          "price": 159.99,
+          "description": "Beef, pepperoni, mozzarella, green pepper, mushroom, onion & black olives",
+          "description_ar": "بيف - بيبروني - موتزريلا - فلفل أخضر - مشروم - بصل - زيتون أسود مع صوص البيتزا المميز"
+        },
+        {
+          "name": "Sausage",
+          "name_ar": "سجق",
+          "price": 169.99,
+          "tags": [
+            "new",
+            "spicy"
+          ],
+          "description": "Oriental sausage, green pepper, black olives, jalapeño & mozzarella",
+          "description_ar": "سجق شرقي - فلفل أخضر - زيتون أسود - هالبينو - موتزريلا مع صوص البيتزا المميز"
+        },
+        {
+          "name": "Quattro Formaggi",
+          "name_ar": "كواترو فورماجي",
+          "price": 159.99,
+          "description": "Our delicious Sixty One cheese mix with pizza sauce",
+          "description_ar": "ميكس من جبن سيكستي وان اللذيذ والرائعة مع صوص البيتزا المميز"
+        },
+        {
+          "name": "Sea Ranch",
+          "name_ar": "سي رانش",
+          "price": 179.99,
+          "description": "Shrimp, crab, mozzarella, green pepper, black olives & ranch sauce",
+          "description_ar": "جمبري - كابوريا - موتزريلا - فلفل أخضر - زيتون أسود مع صوص الرانش"
+        }
+      ]
+    },
+    {
+      "name": "Main Course Beef",
+      "name_ar": "أطباق اللحوم",
+      "station": "kitchen",
+      "image_url": "/static/brand/sixtyone/beef.jpg",
+      "note": "All main dishes come with 2 sides of your choice",
+      "note_ar": "جميع الأطباق الرئيسية تقدم مع نوعين من إختياركم من السايد",
+      "items": [
+        {
+          "name": "Creamy Pepper Fillet",
+          "name_ar": "كريمي بيبر فيليه",
+          "price": 299.99,
+          "tags": [
+            "new"
+          ],
+          "sets": [
+            "sides"
+          ],
+          "description": "Beef fillet, Sixty One style, with creamy pepper sauce",
+          "description_ar": "بيف فيلية على طريقة سيكستي وان مع كريمي بيبر صوص"
+        },
+        {
+          "name": "Creamy Mushroom Fillet",
+          "name_ar": "كريمي مشروم فيليه",
+          "price": 299.99,
+          "sets": [
+            "sides"
+          ],
+          "description": "Beef fillet, Sixty One style, with creamy mushroom sauce",
+          "description_ar": "بيف فيلية على طريقة سيكستي وان مع كريمي مشروم صوص"
+        },
+        {
+          "name": "Palera Beef Fillet",
+          "name_ar": "باليرا بيف فيليه",
+          "price": 299.99,
+          "sets": [
+            "sides"
+          ],
+          "description": "Beef fillet, Sixty One style, with mushroom, beef bacon & brown sauce",
+          "description_ar": "بيف فيلية على طريقة سيكستي وان مع المشروم والبيف بيكون وبراون صوص"
+        },
+        {
+          "name": "Beef Piccata Triple Sauce",
+          "name_ar": "بيف بيكاتا تريبل صوص",
+          "price": 349.99,
+          "tags": [
+            "new"
+          ],
+          "sets": [
+            "sides"
+          ],
+          "description": "Beef piccata with pepper sauce, cheese sauce & white sauce",
+          "description_ar": "الجديد من سيكستي وان قطع لحم بيكاتا مع بيبر صوص و تشيز صوص و وايت صوص"
+        },
+        {
+          "name": "Beef Stroganoff",
+          "name_ar": "بيف ستروجانوف",
+          "price": 299.99,
+          "tags": [
+            "try"
+          ],
+          "sets": [
+            "sides"
+          ],
+          "description": "Beef fillet strips with fresh vegetables, mushroom & brown sauce",
+          "description_ar": "الجديد من سيكستي وان المكون من قطع لحم فيلية مع الخضروات الطازجة والمشروم والصوص البني"
+        },
+        {
+          "name": "Beef Scampi",
+          "name_ar": "بيف سكامبي",
+          "price": 349.99,
+          "sets": [
+            "sides"
+          ],
+          "description": "Beef tenderloin with shrimp, mushroom, vegetables & our sweet chili sauce",
+          "description_ar": "طبق مميز من بيف تندرلوين مع الجمبري و المشروم والخضروات وصوص السويت شيلي المميز"
+        }
+      ]
+    },
+    {
+      "name": "Fajita",
+      "name_ar": "الفاهيتا",
+      "station": "kitchen",
+      "image_url": "/static/brand/sixtyone/fajita.jpg",
+      "note": "All main dishes come with 2 sides of your choice",
+      "note_ar": "جميع الأطباق الرئيسية تقدم مع نوعين من إختياركم من السايد",
+      "items": [
+        {
+          "name": "Chicken Fajita",
+          "name_ar": "تشيكن فاهيتا",
+          "price": 199.99,
+          "sets": [
+            "sides"
+          ],
+          "description": "Chicken strips with vegetables in fajita sauce",
+          "description_ar": "الجديد من سيكستي وان والمميز شرائح من الدجاج مع الخضروات بصوص الفاهيتا"
+        },
+        {
+          "name": "Beef Fajita",
+          "name_ar": "بيف فاهيتا",
+          "price": 309.99,
+          "sets": [
+            "sides"
+          ],
+          "description": "Beef strips with vegetables in fajita sauce",
+          "description_ar": "الجديد من سيكستي وان والمميز شرائح من البيف مع الخضروات بصوص الفاهيتا"
+        },
+        {
+          "name": "Double Mix Fajita",
+          "name_ar": "دابل ميكس فاهيتا",
+          "price": 329.99,
+          "sets": [
+            "sides"
+          ],
+          "description": "Beef & chicken strips with vegetables, served on a skillet with fajita sauce",
+          "description_ar": "الجديد من سيكستي وان والمميز شرائح من البيف و الدجاج مع الخضروات تقدم على اسكليت بصوص الفاهيتا"
+        },
+        {
+          "name": "Triple Mix Fajita",
+          "name_ar": "تريبل ميكس فاهيتا",
+          "price": 349.99,
+          "sets": [
+            "sides"
+          ],
+          "description": "Chicken, beef fillet & shrimp with vegetables, served on a skillet with fajita sauce",
+          "description_ar": "الجديد من سيكستي وان والمميز قطع من الدجاج و البيف فيلية و الجمبري مع الخضروات تقدم على اسكليت بصوص الفاهيتا"
+        }
+      ]
+    },
+    {
+      "name": "Healthy Meals",
+      "name_ar": "الوجبات الصحية",
+      "station": "kitchen",
+      "image_url": "/static/brand/sixtyone/healthy.jpg",
+      "items": [
+        {
+          "name": "Healthy Chicken Pasta",
+          "name_ar": "هيلثي تشيكن باستا",
+          "price": 159.99,
+          "description": "Healthy pasta with vitamin-rich vegetables & chicken",
+          "description_ar": "طبق الباستا الصحي مع الخضروات الغنية بالفيتامينات و الدجاج"
+        },
+        {
+          "name": "Healthy Grilled Chicken",
+          "name_ar": "هيلثي جريلد تشيكن",
+          "price": 179.99,
+          "description": "Protein-rich grilled chicken breast with vegetables, served with steamed basmati rice",
+          "description_ar": "صدور الدجاج المشوية الغنية بالبروتين مع الخضروات الغنية بالفيتامينات يقدم مع أرز بسمتي مطهي على البخار"
+        },
+        {
+          "name": "Healthy Beef Fillet",
+          "name_ar": "هيلثي بيف فيليه",
+          "price": 299.99,
+          "description": "Grilled beef fillet with vegetables, mushroom & potatoes, served with steamed basmati rice",
+          "description_ar": "قطع بيف فيلية مشوية مطهية بطريقة صحية ولذيذة مع خضار و مشروم وبطاطس يقدم مع أرز بسمتي مطهي على البخار"
+        }
+      ]
+    },
+    {
+      "name": "Pasta",
+      "name_ar": "الباستا",
+      "station": "kitchen",
+      "image_url": "/static/brand/sixtyone/pasta.jpg",
+      "items": [
+        {
+          "name": "Chicken Alfredo",
+          "name_ar": "تشيكن ألفريدو",
+          "price": 139.99
+        },
+        {
+          "name": "Alfredo Crunchy",
+          "name_ar": "ألفريدو كرانشي",
+          "price": 169.99
+        },
+        {
+          "name": "Negresco",
+          "name_ar": "نجرسكو",
+          "price": 129.99
+        },
+        {
+          "name": "Negresco Small",
+          "name_ar": "نجرسكو صغير",
+          "price": 79.99
+        },
+        {
+          "name": "Shrimp Pasta",
+          "name_ar": "باستا جمبري",
+          "price": 189.99
+        }
+      ]
+    },
+    {
+      "name": "Appetizers Meals",
+      "name_ar": "المقبلات",
+      "station": "kitchen",
+      "image_url": "/static/brand/sixtyone/appetizers.jpg",
+      "items": [
+        {
+          "name": "Potato Chili Fire",
+          "name_ar": "بوتيتو تشيلي فاير",
+          "price": 84.99,
+          "description": "Homemade potato with chili beef, cheese sauce, jalapeño & nachos",
+          "description_ar": "هوم ميد بوتيتو مع شيلي بيف و تشيز صوص و هالبينو وناتشوز"
+        },
+        {
+          "name": "Potato Chicken Fire",
+          "name_ar": "بوتيتو تشيكن فاير",
+          "price": 84.99,
+          "description": "Homemade potato with crunchy chicken, cheese sauce, jalapeño & nachos",
+          "description_ar": "هوم ميد بوتيتو مع تشيكن كرانشي و تشيز صوص و هالبينو وناتشوز"
+        },
+        {
+          "name": "Potato Burger Fire",
+          "name_ar": "بوتيتو برجر فاير",
+          "price": 84.99,
+          "description": "Homemade potato with burger, cheese sauce, jalapeño & nachos",
+          "description_ar": "هوم ميد بوتيتو مع برجر و تشيز صوص و هالبينو وناتشوز"
+        },
+        {
+          "name": "Crunchy Satay Chicken",
+          "name_ar": "كرانشي ساتاي تشيكن",
+          "price": 104.99,
+          "description": "Crunchy chicken strips with sweet chili sauce & nachos",
+          "description_ar": "طبق سيكستي وان المميز من كرانشي تشيكن ستربس مع سويت شيلي صوص و ناتشوز"
+        },
+        {
+          "name": "Super Supreme Skillet",
+          "name_ar": "سوبر سوبريم سكيليت",
+          "price": 84.99,
+          "description": "Skillet of mixed cold cuts with onion, peppers & cheese sauce, served with nachos",
+          "description_ar": "اسكليت ميكس كولد كاتس مع بصل و فلفل وتشيز صوص تقدم مع ناتشوز"
+        },
+        {
+          "name": "Jalapeño Fries",
+          "name_ar": "هالبينو فرايز",
+          "price": 104.99,
+          "description": "Fries with jalapeño chicken strips, served with cheese sauce",
+          "description_ar": "فرايز مع قطع دجاج ستربس بالهالبينو ويقدم مع صوص الجبنة"
+        },
+        {
+          "name": "Fries",
+          "name_ar": "فرايز",
+          "price": 39.99,
+          "description": "Fries in our signature seasoning with cheese sauce",
+          "description_ar": "فرايز بتتبيلة سيكستي وان المميزة تقدم مع تشيز صوص"
+        },
+        {
+          "name": "Onion Rings",
+          "name_ar": "أونيون رينجز",
+          "price": 49.99,
+          "description": "Crispy onion rings",
+          "description_ar": "حلقات البصل المقرمشة اللذيذة"
+        },
+        {
+          "name": "Mozzarella Sticks",
+          "name_ar": "موتزريلا ستيكس",
+          "price": 64.99,
+          "description": "Fried mozzarella sticks",
+          "description_ar": "أصابع الجبنة الموتزريلا المقلية اللذيذة"
+        },
+        {
+          "name": "Cheese Bowl",
+          "name_ar": "تشيز بول",
+          "price": 59.99,
+          "description": "Melted cheese bowl with the secret Sixty One mix",
+          "description_ar": "طاسة الجبن السايحة بخلطة سيكستي وان السرية"
+        }
+      ]
+    },
+    {
+      "name": "Salad",
+      "name_ar": "السلطات",
+      "station": "kitchen",
+      "image_url": "/static/brand/sixtyone/salad.jpg",
+      "items": [
+        {
+          "name": "Fresh Green Salad",
+          "name_ar": "سلطة خضراء",
+          "price": 39.99,
+          "description": "Lettuce, tomato, colored peppers, basil & mint",
+          "description_ar": "تشكيلة من الخضروات الطازجة من خس و طماطم و فلفل ألوان و ريحان و نعناع"
+        },
+        {
+          "name": "Mexican Salad",
+          "name_ar": "سلطة مكسيكي",
+          "price": 79.99,
+          "description": "Lettuce, tomato, cheddar & grilled chicken with ranch sauce & nachos",
+          "description_ar": "خس و طماطم مع جبن شيدر و جريلد تشيكن بصوص الرانش والناتشوز"
+        },
+        {
+          "name": "Chicken Caesar",
+          "name_ar": "سيزر تشيكن",
+          "price": 99.99,
+          "description": "Lettuce with grilled chicken, Caesar dressing & toast",
+          "description_ar": "خس مع جريلد تشيكن و سيزار دريسنج الرائع و توست"
+        },
+        {
+          "name": "Coleslaw",
+          "name_ar": "كول سلو",
+          "price": 39.99,
+          "description": "Cabbage salad with our Sixty One dressing",
+          "description_ar": "سلطة الكرنب الشهية مع صوص سيكستي وان الرائع"
+        }
+      ]
+    },
+    {
+      "name": "Soups",
+      "name_ar": "الشوربة",
+      "station": "kitchen",
+      "image_url": "/static/brand/sixtyone/soup.jpg",
+      "items": [
+        {
+          "name": "Chicken Soup",
+          "name_ar": "شوربة فراخ",
+          "price": 69.99,
+          "description": "Creamy chicken soup with the Sixty One touch",
+          "description_ar": "شوربة الدجاج الكريمي الممزوجة بطعم سيكستي وان الرائع"
+        },
+        {
+          "name": "Chicken Sweet Corn & Mushroom Soup",
+          "name_ar": "شوربة فراخ بالذرة والمشروم",
+          "price": 74.99,
+          "description": "Creamy chicken soup with sweet corn, mushroom & our signature mix",
+          "description_ar": "شوربة الدجاج الكريمي مع سويت كورن و مشروم وخلطة سيكستي وان المميزة"
+        }
+      ]
+    }
+  ]
+}
